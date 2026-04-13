@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수리나무학원 스마트 학습</title>
+    <style>
+        /* 🌳 수리나무학원 전용 컬러 팔레트 */
+        :root {
+            --main-green: #2F855A;
+            --light-green: #48BB78;
+            --bg-color: #F0FDF4;
+            --text-dark: #2D3748;
+            --box-shadow: 0 10px 30px rgba(47, 133, 90, 0.15);
+        }
+
+        body { font-family: 'Pretendard', 'Malgun Gothic', sans-serif; text-align: center; background-color: var(--bg-color); margin: 0; padding: 20px; color: var(--text-dark); }
+        
+        #app-container { max-width: 480px; margin: 0 auto; background: white; border-radius: 24px; box-shadow: var(--box-shadow); overflow: hidden; padding-bottom: 30px;}
+        
+        .app-header { background: linear-gradient(135deg, var(--main-green), var(--light-green)); color: white; padding: 30px 20px; text-align: center; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; margin-bottom: 25px;}
+        .app-header h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -1px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .app-header p { margin: 8px 0 0 0; font-size: 15px; font-weight: 500; opacity: 0.9; }
+        .logo-icon { font-size: 40px; margin-bottom: 10px; }
+
+        .nav-container { padding: 0 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+        .menu-btn { flex: 1; min-width: 70px; padding: 12px 10px; cursor: pointer; border: none; border-radius: 12px; background-color: #EDF2F7; color: #4A5568; font-weight: bold; font-size: 13px; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.05);}
+        .menu-btn:hover { background-color: #E2E8F0; transform: translateY(-2px); }
+        .menu-btn.active { background-color: var(--main-green); color: white; box-shadow: 0 4px 10px rgba(47, 133, 90, 0.3); }
+        .admin-btn { background-color: #EDF2F7; color: #805AD5; }
+        
+        .section { display: none; padding: 0 20px; animation: fadeIn 0.4s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .play-btn { background: #E6FFFA; border: 2px solid #81E6D9; color: #285E61; padding: 12px 25px; border-radius: 50px; font-weight: bold; font-size: 16px; cursor: pointer; margin-bottom: 15px; transition: 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .play-btn:hover { background: #B2F5EA; transform: scale(1.02); }
+        
+        #word-options { display: grid; gap: 12px; margin-bottom: 15px;}
+        .option-btn { background: white; border: 2px solid #E2E8F0; padding: 16px; border-radius: 15px; font-size: 16px; cursor: pointer; transition: 0.2s; text-align: left; padding-left: 20px; font-weight: bold; color: var(--text-dark);}
+        .option-btn:hover { border-color: var(--light-green); background: var(--bg-color); }
+        .correct-btn { background-color: var(--light-green) !important; color: white !important; border-color: var(--light-green) !important; transform: scale(1.02); }
+        
+        .word-block { display: inline-block; background-color: white; margin: 5px; padding: 12px 18px; border: 2px solid #CBD5E0; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: bold; color: var(--text-dark); box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.1s;}
+        .word-block:active { transform: translateY(3px); box-shadow: none; }
+        
+        #answer-area { min-height: 60px; border: 2px dashed var(--main-green); background-color: var(--bg-color); margin-bottom: 20px; padding: 15px; border-radius: 15px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; transition: all 0.3s; }
+        #scrambled-words { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; min-height: 50px;}
+        
+        input[type="text"], input[type="number"] { padding: 12px; font-size: 15px; border: 2px solid #E2E8F0; border-radius: 10px; margin-bottom: 5px; width: 85%; transition: 0.3s; outline: none;}
+        input[type="text"]:focus, input[type="number"]:focus { border-color: var(--light-green); }
+        
+        .submit-btn { padding: 14px 20px; margin-top: 10px; background-color: var(--main-green); color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 16px; width: 95%; box-shadow: 0 4px 10px rgba(47, 133, 90, 0.3); transition: 0.2s;}
+        .submit-btn:hover { background-color: var(--light-green); }
+        
+        .setup-section { margin-bottom: 20px; padding: 15px; background: white; border: 1px solid #E2E8F0; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); display: flex; align-items: center; justify-content: center; gap: 10px;}
+        .setup-section button { padding: 10px 15px; margin: 0; background-color: var(--text-dark); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;}
+        
+        .status-text { font-size: 15px; color: #718096; margin-bottom: 10px; font-weight: 800; background: #EDF2F7; display: inline-block; padding: 5px 15px; border-radius: 20px;}
+        .word-box { font-size: 3rem; font-weight: 900; color: var(--main-green); margin: 20px 0; letter-spacing: -1px; }
+        
+        .korean-meaning { font-size: 18px; color: #C53030; font-weight: bold; margin: 15px 0 25px 0; background-color: #FFF5F5; padding: 15px; border-radius: 12px; word-break: keep-all; border-left: 5px solid #F56565; text-align: left;}
+        
+        /* 📚 3. 문법 분석 전용 스타일 */
+        .grammar-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 30px; background: white; padding: 20px; border-radius: 15px; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .grammar-chunk { display: flex; flex-direction: column; align-items: center; border: 2px solid #CBD5E0; border-radius: 10px; overflow: hidden; min-width: 80px; transition: 0.2s; cursor: pointer; background: white;}
+        .grammar-chunk.active { border-color: #3182CE; box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2); transform: translateY(-3px);}
+        .grammar-chunk.error { border-color: #E53E3E; animation: shake 0.4s; }
+        .grammar-chunk.correct { border-color: var(--light-green); background-color: var(--bg-color); pointer-events: none;}
+        .chunk-text { padding: 12px 15px; font-weight: bold; font-size: 16px; color: var(--text-dark); background: #F7FAFC; border-bottom: 2px dashed #E2E8F0; width: 100%; box-sizing: border-box;}
+        .chunk-answer { padding: 10px; font-size: 14px; font-weight: 800; color: #A0AEC0; width: 100%; box-sizing: border-box; min-height: 40px; display: flex; align-items: center; justify-content: center;}
+        
+        /* 10개 버튼이 2줄로 예쁘게 정렬되도록 width 조정 */
+        .grammar-choice-btn { background: #EDF2F7; border: none; padding: 12px 10px; border-radius: 10px; font-weight: bold; font-size: 13px; color: #2D3748; cursor: pointer; transition: 0.2s; flex: 1 1 calc(20% - 8px); min-width: 65px;}
+        .grammar-choice-btn:hover { background: #E2E8F0; }
+        .grammar-choice-btn:active { background: #CBD5E0; transform: scale(0.95); }
+
+        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
+
+        .admin-box { background-color: #FAF5FF; border: 1px solid #E9D8FD; padding: 20px; border-radius: 15px; margin-bottom: 20px; text-align: left; }
+        .admin-box h3 { margin-top: 0; color: #6B46C1; font-size: 18px; border-bottom: 2px solid #E9D8FD; padding-bottom: 10px; }
+        .admin-label { font-weight: bold; font-size: 14px; display: inline-block; width: 100%; margin-bottom: 5px; color: #4A5568;}
+        .save-btn { background-color: #6B46C1; color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 15px;}
+        
+        .admin-list { margin-top: 15px; font-size: 14px; max-height: 250px; overflow-y: auto; }
+        .admin-list-item { display: flex; justify-content: space-between; align-items: flex-start; background: white; padding: 12px; border: 1px solid #E2E8F0; border-radius: 8px; margin-bottom: 8px; flex-direction: column; gap: 8px;}
+        .delete-btn { background: #E53E3E; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; align-self: flex-end;}
+
+        /* 📅 학습기록(숙제검사) 스타일 */
+        .history-card { background: white; border: 2px solid #E2E8F0; border-radius: 12px; padding: 15px; margin-bottom: 12px; text-align: left; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .history-date { font-size: 18px; font-weight: 900; color: var(--main-green); margin-bottom: 10px; border-bottom: 2px solid #E2E8F0; padding-bottom: 8px;}
+        .history-stat { font-size: 15px; color: var(--text-dark); margin: 6px 0; font-weight: bold;}
+        .stamp-excellent { color: #E53E3E; font-weight: 900; font-size: 22px; float: right; transform: rotate(-15deg); border: 3px solid #E53E3E; padding: 4px 10px; border-radius: 10px; opacity: 0.9;}
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <div class="app-header">
+        <div class="logo-icon">🌳</div>
+        <h1>수리나무학원</h1>
+        <p>내 손안의 스마트 영어 학습 센터</p>
+    </div>
+    
+    <div class="nav-container">
+        <button id="nav-word" class="menu-btn active" onclick="showSection('word-section', this)">1. 단어</button>
+        <button id="nav-sentence" class="menu-btn" onclick="showSection('sentence-section', this)">2. 영작</button>
+        <button id="nav-grammar" class="menu-btn" onclick="showSection('grammar-section', this)">3. 문법</button>
+        <button id="nav-history" class="menu-btn" onclick="showSection('history-section', this); renderHistory();">4. 기록</button>
+        <button class="menu-btn admin-btn" onclick="checkAdminPassword()">⚙️ 설정</button>
+    </div>
+
+    <div id="word-section" class="section active">
+        <div class="setup-section">
+            <strong>단어 이동: </strong> 
+            <input type="number" id="startNum" value="1" min="1" style="width: 70px; text-align: center;">
+            <button onclick="jumpToWord()">GO 🚀</button>
+        </div>
+        <div class="status-text" id="word-status">문제 1 / 891</div>
+        <div id="word-display" class="word-box">Loading...</div>
+        <button class="play-btn" onclick="speakWord()">🔊 원어민 발음 듣기</button>
+        <div id="word-options"></div>
+    </div>
+
+    <div id="sentence-section" class="section">
+        <div class="setup-section">
+            <strong>문장 이동: </strong> 
+            <input type="number" id="startSenNum" value="1" min="1" style="width: 70px; text-align: center;">
+            <button onclick="jumpToSentence()">GO 🚀</button>
+        </div>
+        <h3 style="color: var(--main-green); margin-bottom: 5px;">뜻을 보고 단어를 순서대로 터치하세요</h3>
+        <div class="status-text" id="sentence-status">문제 1 / 68</div>
+        <div id="sentence-ko-text" class="korean-meaning">한글 뜻 로딩중...</div>
+        <div id="answer-area"></div>
+        <div id="scrambled-words"></div>
+        <div style="background: #EBF8FF; padding: 10px; border-radius: 10px; margin-top: 15px;">
+            <p style="font-size: 13px; color: #2B6CB0; margin: 0; font-weight: bold;">🎧 음성이 자동으로 무한 반복 재생됩니다.</p>
+        </div>
+    </div>
+
+    <div id="grammar-section" class="section">
+        <div class="setup-section">
+            <strong>문제 이동: </strong> 
+            <input type="number" id="startGrammarNum" value="1" min="1" style="width: 70px; text-align: center;">
+            <button onclick="jumpToGrammar()">GO 🚀</button>
+        </div>
+        
+        <h3 id="grammar-title" style="color: var(--main-green); margin-bottom: 5px;">1단계: 형태(단어/구/절)를 맞춰보세요!</h3>
+        <p id="grammar-subtitle" style="font-size: 13px; color: #718096; margin-top: 0;">각 덩어리가 어떤 형태인지 아래 버튼에서 고르세요.</p>
+        
+        <div class="status-text" id="grammar-status">문제 1 / 70</div>
+        <div id="grammar-ko" class="korean-meaning">한글 뜻 로딩중...</div>
+        
+        <div class="grammar-container" id="grammar-chunks"></div>
+
+        <div id="grammar-choices" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px;"></div>
+        
+        <div style="display: flex; gap: 10px;">
+            <button class="submit-btn" style="background-color: #A0AEC0; flex: 0.3;" onclick="resetGrammarSelection()">초기화</button>
+            <button class="submit-btn" style="flex: 0.7;" onclick="checkGrammar()">정답 확인 🎯</button>
+        </div>
+    </div>
+
+    <div id="history-section" class="section">
+        <h3 style="color: var(--main-green); margin-top:0;">📅 날짜별 숙제 검사</h3>
+        <p style="font-size: 13px; color: #718096; margin-bottom: 20px; font-weight:bold;">※ 학생이 정답을 맞힌 개수가 폰에 자동 기록됩니다.</p>
+        <div id="history-list"></div>
+    </div>
+
+    <div id="admin-section" class="section">
+        <h2 style="color: #6B46C1; margin-top:0;">🔒 선생님 출제 모드</h2>
+        <div class="admin-box">
+            <h3>2. 영작 문제 관리</h3>
+            <div style="margin-bottom: 10px;">
+                <span class="admin-label">영어 문장 (띄어쓰기로 구분):</span>
+                <input type="text" id="admin-sentence-en" placeholder="예: I love playing soccer." style="width:90%;">
+            </div>
+            <div>
+                <span class="admin-label">한글 뜻:</span>
+                <input type="text" id="admin-sentence-ko" placeholder="예: 나는 축구하는 것을 사랑한다." style="width:90%;">
+            </div>
+            <button class="save-btn" onclick="addSentence()">➕ 영작 문제 추가하기</button>
+            <div id="admin-sentence-list" class="admin-list"></div>
+        </div>
+        <div class="admin-box">
+            <h3 style="color: #E53E3E; border-bottom-color: #FEB2B2;">※ 문법 문제는 시스템에 내장된 70문장(단계별 50문항 + 실전 20문항)으로 세팅되어 있습니다.</h3>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // 1. 단어 데이터 (제공된 891단어 완벽 교체)
+    // ==========================================
+    const wordList = [
+        { en: "tall", ans: "키큰, 높은" }, { en: "cut", ans: "자르다, 베다" }, { en: "nice", ans: "좋은, 멋진" }, { en: "have", ans: "가지다, 먹다" }, { en: "actor", ans: "배우" },
+        { en: "many", ans: "많은" }, { en: "see", ans: "보다" }, { en: "from", ans: "~에서부터" }, { en: "what", ans: "무엇, 무슨" }, { en: "old", ans: "오래된, 나이든" },
+        { en: "meet", ans: "만나다" }, { en: "make", ans: "만들다" }, { en: "friend", ans: "친구" }, { en: "cap", ans: "모자" }, { en: "large", ans: "큰, 넓은, 많은" },
+        { en: "heavy", ans: "무거운" }, { en: "long", ans: "오랜, 긴" }, { en: "school", ans: "학교" }, { en: "come from", ans: "~출신이다" }, { en: "be going to", ans: "~할 것이다" },
+        { en: "happy", ans: "행복한" }, { en: "room", ans: "방" }, { en: "dance", ans: "춤추다" }, { en: "fun", ans: "재미있는" }, { en: "clean", ans: "깨끗한" },
+        { en: "bean", ans: "콩" }, { en: "light", ans: "빛, 가벼운" }, { en: "for", ans: "~동안, 위하여" }, { en: "good", ans: "좋은, 착한" }, { en: "short", ans: "짧은, 키작은" },
+        { en: "eat", ans: "먹다" }, { en: "too", ans: "또한, 너무" }, { en: "lunch", ans: "점심식사" }, { en: "wait", ans: "기다리다" }, { en: "student", ans: "학생" },
+        { en: "model", ans: "모형, 모델" }, { en: "out", ans: "밖에" }, { en: "young", ans: "어린, 젊은" }, { en: "go to school", ans: "학교에 다니다" }, { en: "make friends", ans: "친구가 되다" },
+        { en: "all", ans: "모든" }, { en: "city", ans: "도시" }, { en: "day", ans: "날, 하루" }, { en: "smart", ans: "영리한" }, { en: "look", ans: "보다, ~보이다" },
+        { en: "teacher", ans: "선생님" }, { en: "watch", ans: "보다, 손목시계" }, { en: "to", ans: "~으로" }, { en: "house", ans: "집" }, { en: "hobby", ans: "취미" },
+        { en: "like", ans: "좋아하다" }, { en: "new", ans: "새로운" }, { en: "ago", ans: "~전에, 이전에" }, { en: "classmate", ans: "반친구" }, { en: "dancer", ans: "무용수" },
+        { en: "dinner", ans: "저녁식사" }, { en: "dirty", ans: "더러운" }, { en: "study", ans: "공부하다" }, { en: "have fun", ans: "즐겁게 보내다" }, { en: "eat out", ans: "외식하다" },
+        { en: "enter", ans: "들어가다" }, { en: "body", ans: "몸, 신체" }, { en: "act", ans: "행동하다, 연기하다" }, { en: "bad", ans: "나쁜" }, { en: "classroom", ans: "교실" },
+        { en: "flower", ans: "꽃" }, { en: "color", ans: "색깔" }, { en: "in", ans: "안에" }, { en: "minute", ans: "분" }, { en: "sand", ans: "모래" },
+        { en: "star", ans: "별" }, { en: "wet", ans: "젖은" }, { en: "yesterday", ans: "어제" }, { en: "hot", ans: "더운, 매운" }, { en: "late", ans: "늦은, 지각한" },
+        { en: "well", ans: "잘" }, { en: "beach", ans: "해변" }, { en: "who", ans: "누구" }, { en: "look like", ans: "처럼 보이다" }, { en: "all day", ans: "하루종일" },
+        { en: "feel", ans: "느끼다" }, { en: "cold", ans: "추운" }, { en: "sad", ans: "슬픈" }, { en: "class", ans: "학급, 수업" }, { en: "family", ans: "가족" },
+        { en: "really", ans: "실제로" }, { en: "hour", ans: "한시간" }, { en: "at", ans: "에" }, { en: "rain", ans: "비, 비오다" }, { en: "dry", ans: "마른, 건조한" },
+        { en: "time", ans: "시간" }, { en: "last", ans: "지난, 마지막의" }, { en: "morning", ans: "아침" }, { en: "leave", ans: "떠나다" }, { en: "movie", ans: "영화" },
+        { en: "sour", ans: "신, 시큼한" }, { en: "meet", ans: "만나다" }, { en: "lake", ans: "호수" }, { en: "look for", ans: "~을 찾다" }, { en: "again", ans: "또, 다시" },
+        { en: "home", ans: "집, 가정" }, { en: "kid", ans: "어린이, 아이" }, { en: "baker", ans: "제빵사" }, { en: "cool", ans: "시원한" }, { en: "ready", ans: "준비가 된" },
+        { en: "test", ans: "시험, 검사" }, { en: "with", ans: "~와 함께" }, { en: "week", ans: "주" }, { en: "far", ans: "먼, 멀리" }, { en: "sun", ans: "태양, 햇볕" },
+        { en: "town", ans: "마을, 도심" }, { en: "rainy", ans: "비가 오는" }, { en: "hair", ans: "머리카락" }, { en: "funny", ans: "우스운, 재미있는" }, { en: "sea", ans: "바다" },
+        { en: "night", ans: "밤" }, { en: "people", ans: "사람들" }, { en: "be good at", ans: "~을 잘하다" }, { en: "watch out(for)", ans: "~을 주의, 조심하다" }, { en: "say", ans: "말하다" },
+        { en: "where", ans: "어디에" }, { en: "bakery", ans: "빵집" }, { en: "word", ans: "단어, 말" }, { en: "thin", ans: "얇은, 마른" }, { en: "play", ans: "놀다, 연주하다" },
+        { en: "child", ans: "어린이" }, { en: "after", ans: "~후에" }, { en: "start", ans: "시작하다" }, { en: "dark", ans: "어두운" }, { en: "read", ans: "읽다" },
+        { en: "evening", ans: "저녁" }, { en: "open", ans: "열다, 열린" }, { en: "every", ans: "모든, 매~" }, { en: "fill", ans: "채우다" }, { en: "name", ans: "이름" },
+        { en: "floor", ans: "바닥, 층" }, { en: "knife", ans: "칼" }, { en: "again and again", ans: "몇 번이고, 되풀이해서" }, { en: "be happy with", ans: "~에 기뻐, 만족하다" }, { en: "easy", ans: "쉬운" },
+        { en: "cute", ans: "귀여운" }, { en: "know", ans: "알다" }, { en: "daughter", ans: "딸" }, { en: "player", ans: "선수" }, { en: "window", ans: "창문" },
+        { en: "close", ans: "닫다, 가까운" }, { en: "of", ans: "~의" }, { en: "cook", ans: "요리하다, 요리사" }, { en: "then", ans: "그 당시, 그때" }, { en: "fat", ans: "살찐, 뚱뚱한" },
+        { en: "snow", ans: "눈, 눈이 오다" }, { en: "handsome", ans: "잘생긴" }, { en: "sick", ans: "아픈, 병든" }, { en: "month", ans: "달, 월" }, { en: "work", ans: "일하다, 공부하다" },
+        { en: "rock", ans: "바위, 돌" }, { en: "next", ans: "다음의" }, { en: "after school", ans: "방과 후에" }, { en: "say hello to", ans: "~에게 안부를 전하다" }, { en: "end", ans: "끝, 종료" },
+        { en: "year", ans: "해, 년" }, { en: "group", ans: "집단, 무리" }, { en: "there", ans: "거기에" }, { en: "afternoon", ans: "오후" }, { en: "wear", ans: "입다, 쓰다" },
+        { en: "theater", ans: "극장" }, { en: "on", ans: "위에, (요일)에" }, { en: "hear", ans: "듣다, 들리다" }, { en: "story", ans: "이야기" }, { en: "sound", ans: "소리, 음성" },
+        { en: "hungry", ans: "배고픈" }, { en: "run", ans: "달리다" }, { en: "kind", ans: "친절한, 종류" }, { en: "round", ans: "둥근" }, { en: "loud", ans: "소리가 큰" },
+        { en: "push", ans: "밀다" }, { en: "bright", ans: "밝은" }, { en: "next to", ans: "~옆에" }, { en: "fill in", ans: "~을 채우다" }, { en: "air", ans: "공기" },
+        { en: "hard", ans: "어려운, 단단한" }, { en: "listen", ans: "듣다" }, { en: "full", ans: "가득 찬" }, { en: "music", ans: "음악" }, { en: "animal", ans: "동물" },
+        { en: "beautiful", ans: "아름다운" }, { en: "up", ans: "위로" }, { en: "weekend", ans: "주말" }, { en: "sit", ans: "앉다" }, { en: "put", ans: "놓다, 두다" },
+        { en: "warm", ans: "따뜻한" }, { en: "pull", ans: "당기다" }, { en: "north", ans: "북쪽" }, { en: "noise", ans: "소음" }, { en: "door", ans: "문" },
+        { en: "size", ans: "크기, 치수" }, { en: "how", ans: "어떻게, 얼마나" }, { en: "go on", ans: "계속하다" }, { en: "fly", ans: "날다" }, { en: "way", ans: "방법, 길" },
+        { en: "earth", ans: "지구, 흙" }, { en: "voice", ans: "목소리" }, { en: "get", ans: "얻다, 받다" }, { en: "thick", ans: "두꺼운" }, { en: "knock", ans: "노크하다" },
+        { en: "down", ans: "아래로" }, { en: "fight", ans: "싸우다" }, { en: "fast", ans: "빠른, 빨리" }, { en: "ride", ans: "타다" }, { en: "grow", ans: "자라다" },
+        { en: "pocket", ans: "주머니" }, { en: "sweet", ans: "달콤한" }, { en: "hit", ans: "때리다" }, { en: "mountain", ans: "산" }, { en: "loudly", ans: "크게" },
+        { en: "easily", ans: "쉽게" }, { en: "make fun of", ans: "놀리다" }, { en: "put on", ans: "입다" }, { en: "sky", ans: "하늘" }, { en: "bicycle", ans: "자전거" },
+        { en: "today", ans: "오늘" }, { en: "angry", ans: "화난" }, { en: "slow", ans: "느린" }, { en: "back", ans: "등, 뒤" }, { en: "rice", ans: "쌀, 밥" },
+        { en: "about", ans: "~에 대하여" }, { en: "person", ans: "사람" }, { en: "cry", ans: "울다" }, { en: "hat", ans: "모자" }, { en: "deep", ans: "깊은" },
+        { en: "parent", ans: "부모" }, { en: "drive", ans: "운전하다" }, { en: "often", ans: "흔히, 자주" }, { en: "find", ans: "찾다, 발견하다" }, { en: "low", ans: "낮은, 적은" },
+        { en: "fruit", ans: "과일" }, { en: "at last", ans: "마침내" }, { en: "on one's way to", ans: "~로 가는 도중에" }, { en: "date", ans: "날짜" }, { en: "talk", ans: "이야기하다" },
+        { en: "birthday", ans: "생일" }, { en: "work", ans: "일하다" }, { en: "here", ans: "여기에" }, { en: "country", ans: "시골, 나라" }, { en: "price", ans: "값, 가격" },
+        { en: "by", ans: "옆에, 에 의해" }, { en: "alone", ans: "혼자인, 외로운" }, { en: "high", ans: "높은, 높이" }, { en: "set", ans: "놓다, 맞추다" }, { en: "wall", ans: "벽, 담" },
+        { en: "driver", ans: "운전자" }, { en: "each", ans: "각자의, 각각의" }, { en: "slowly", ans: "느리게" }, { en: "table", ans: "탁자" }, { en: "pick", ans: "고르다" },
+        { en: "cloud", ans: "구름" }, { en: "find out", ans: "~을 알아내다" }, { en: "grow up", ans: "성장하다" }, { en: "alarm", ans: "알람, 경보" }, { en: "weather", ans: "날씨" },
+        { en: "some", ans: "약간의" }, { en: "think", ans: "생각하다" }, { en: "buy", ans: "사다" }, { en: "speak", ans: "말하다" }, { en: "cloudy", ans: "구름 낀, 흐린" },
+        { en: "before", ans: "전에, 하기 전에" }, { en: "ship", ans: "배, 선박" }, { en: "east", ans: "동쪽" }, { en: "everyone", ans: "모든 사람, 모두" }, { en: "paint", ans: "페인트, 그리다" },
+        { en: "tomorrow", ans: "내일" }, { en: "map", ans: "지도" }, { en: "half", ans: "절반" }, { en: "idea", ans: "생각" }, { en: "holiday", ans: "휴일" },
+        { en: "kick", ans: "차다" }, { en: "by the way", ans: "그나저나, 그런데" }, { en: "up and down", ans: "위아래로" }, { en: "life", ans: "삶, 인생" }, { en: "board", ans: "게시판, 판자" },
+        { en: "brush", ans: "붓, 솔" }, { en: "tooth", ans: "이, 치아" }, { en: "little", ans: "작은, 어린" }, { en: "call", ans: "전화하다, 부르다" }, { en: "market", ans: "시장" },
+        { en: "around", ans: "둘레에" }, { en: "speaker", ans: "말하는 사람" }, { en: "fine", ans: "훌륭한" }, { en: "someday", ans: "언젠가" }, { en: "much", ans: "많은" },
+        { en: "sleep", ans: "잠자다" }, { en: "use", ans: "사용하다" }, { en: "why", ans: "왜" }, { en: "present", ans: "선물, 현재의" }, { en: "pet", ans: "애완동물" },
+        { en: "key", ans: "열쇠" }, { en: "get up", ans: "일어나다" }, { en: "any", ans: "아무것도, 약간" }, { en: "always", ans: "항상" }, { en: "train", ans: "기차" },
+        { en: "want", ans: "원하다" }, { en: "water", ans: "물, 물을 주다" }, { en: "backpack", ans: "배낭" }, { en: "tonight", ans: "오늘밤" }, { en: "because", ans: "때문에, 왜냐하면" },
+        { en: "strong", ans: "강한, 힘센" }, { en: "fall", ans: "가을, 떨어지다" }, { en: "under", ans: "~아래에" }, { en: "glass", ans: "유리, 잔" }, { en: "when", ans: "언제" },
+        { en: "give", ans: "주다" }, { en: "subway", ans: "지하철" }, { en: "street", ans: "거리" }, { en: "police", ans: "경찰" }, { en: "painter", ans: "화가" },
+        { en: "get well", ans: "나아지다, 회복하다" }, { en: "look around", ans: "둘레를 보다" }, { en: "busy", ans: "바쁜, 혼잡한" }, { en: "early", ans: "일찍, 빨리" }, { en: "food", ans: "음식" },
+        { en: "almost", ans: "거의" }, { en: "bring", ans: "가져오다" }, { en: "draw", ans: "그리다" }, { en: "cross", ans: "건너다" }, { en: "over", ans: "~위에" },
+        { en: "sing", ans: "노래하다" }, { en: "doctor", ans: "의사" }, { en: "special", ans: "특별한" }, { en: "week", ans: "주" }, { en: "stair", ans: "계단" },
+        { en: "which", ans: "어느것" }, { en: "road", ans: "도로, 길" }, { en: "kitchen", ans: "주방, 부엌" }, { en: "snack", ans: "간식" }, { en: "pair", ans: "한 쌍" },
+        { en: "these days", ans: "요즘" }, { en: "get it", ans: "이해하다" }, { en: "bottle", ans: "병" }, { en: "clock", ans: "시계" }, { en: "dream", ans: "꿈" },
+        { en: "complete", ans: "완료하다" }, { en: "season", ans: "계절" }, { en: "die", ans: "죽다" }, { en: "store", ans: "상점, 가게" }, { en: "off", ans: "떨어져, 멀리" },
+        { en: "sell", ans: "팔다" }, { en: "mouth", ans: "입" }, { en: "glove", ans: "장갑" }, { en: "dish", ans: "접시, 그릇" }, { en: "heart", ans: "심장, 마음" },
+        { en: "picture", ans: "그림, 사진" }, { en: "leaf", ans: "나뭇잎" }, { en: "hospital", ans: "병원" }, { en: "bridge", ans: "다리" }, { en: "useful", ans: "유용한" },
+        { en: "see a doctor", ans: "진찰을 받다" }, { en: "pick up", ans: "집어 올리다" }, { en: "age", ans: "나이" }, { en: "bath", ans: "목목" }, { en: "cousin", ans: "사촌" },
+        { en: "enjoy", ans: "즐기다" }, { en: "ask", ans: "묻다" }, { en: "only", ans: "오직" }, { en: "take", ans: "가져가다, 잡다" }, { en: "into", ans: "안으로" },
+        { en: "bread", ans: "빵" }, { en: "wash", ans: "씻다" }, { en: "sure", ans: "확신하는" }, { en: "shoe", ans: "신발, 구두" }, { en: "wind", ans: "바람" },
+        { en: "cheap", ans: "싼" }, { en: "love", ans: "사랑, 사랑하다" }, { en: "husband", ans: "남편" }, { en: "vegetable", ans: "채소" }, { en: "teach", ans: "가르치다" },
+        { en: "do the dishes", ans: "설거지를 하다" }, { en: "be over", ans: "끝나다" }, { en: "art", ans: "예술, 미술" }, { en: "show", ans: "보여주다" }, { en: "airplane", ans: "비행기" },
+        { en: "become", ans: "~이 되다" }, { en: "boat", ans: "보트" }, { en: "question", ans: "질문" }, { en: "send", ans: "보내다, 발송하다" }, { en: "inside", ans: "안쪽" },
+        { en: "jump", ans: "점프하다" }, { en: "run", ans: "달리다" }, { en: "true", ans: "진실한" }, { en: "move", ans: "움직이다" }, { en: "dessert", ans: "후식" },
+        { en: "square", ans: "정사각형" }, { en: "world", ans: "세계" }, { en: "restaurant", ans: "식당" }, { en: "picnic", ans: "소풍" }, { en: "shop", ans: "가게" },
+        { en: "for sure", ans: "확실히" }, { en: "arrive", ans: "도착하다" }, { en: "bathroom", ans: "욕실" }, { en: "case", ans: "케이스, 상자" }, { en: "library", ans: "도서관" },
+        { en: "online", ans: "온라인의" }, { en: "straight", ans: "똑바로" }, { en: "try", ans: "노력하다, 시도하다" }, { en: "near", ans: "가까이, 가까운" }, { en: "begin", ans: "시작하다" },
+        { en: "finish", ans: "끝내다" }, { en: "boss", ans: "상사" }, { en: "quick", ans: "빠른" }, { en: "rich", ans: "부유한" }, { en: "stand", ans: "서다" },
+        { en: "sorry", ans: "미안한" }, { en: "lesson", ans: "레슨, 수업" }, { en: "wake", ans: "깨다" }, { en: "let", ans: "~하게 하다, 허락하다" }, { en: "come true", ans: "이루어지다" },
+        { en: "one by one", ans: "한 사람씩" }, { en: "turn", ans: "돌다" }, { en: "airport", ans: "공항" }, { en: "catch", ans: "잡다" }, { en: "pretty", ans: "예쁜" },
+        { en: "breakfast", ans: "아침식사" }, { en: "trip", ans: "여행" }, { en: "hill", ans: "언덕" }, { en: "as", ans: "~로써" }, { en: "homework", ans: "숙제" },
+        { en: "touch", ans: "만지다" }, { en: "side", ans: "측면" }, { en: "letter", ans: "편지" }, { en: "middle", ans: "중앙" }, { en: "fresh", ans: "신선한" },
+        { en: "poor", ans: "가난한" }, { en: "soft", ans: "부드러운" }, { en: "garden", ans: "정원" }, { en: "gate", ans: "대문, 문" }, { en: "try on", ans: "~을 입어보다" },
+        { en: "talk on the phone", ans: "통화하다" }, { en: "gift", ans: "선물" }, { en: "laugh", ans: "웃다" }, { en: "close", ans: "닫다" }, { en: "strange", ans: "이상한" },
+        { en: "glad", ans: "기쁜" }, { en: "ahead", ans: "앞으로, 앞에" }, { en: "corner", ans: "구석" }, { en: "artist", ans: "화가, 예술가" }, { en: "restroom", ans: "화장실, 욕실" },
+        { en: "straw", ans: "짚, 빨대" }, { en: "thank", ans: "감사하다" }, { en: "windy", ans: "바람이 부는" }, { en: "answer", ans: "대답하다" }, { en: "write", ans: "쓰다" },
+        { en: "money", ans: "돈" }, { en: "painting", ans: "그림" }, { en: "team", ans: "팀" }, { en: "future", ans: "미래" }, { en: "turn on", ans: "켜다" },
+        { en: "show up", ans: "나타나다" }, { en: "top", ans: "꼭대기" }, { en: "active", ans: "활동적인" }, { en: "bank", ans: "은행" }, { en: "feed", ans: "먹이를 주다" },
+        { en: "style", ans: "스타일" }, { en: "throat", ans: "목구멍" }, { en: "drawing", ans: "그림" }, { en: "so", ans: "그래서" }, { en: "seat", ans: "좌석" },
+        { en: "lie", ans: "눕다, 거짓말하다" }, { en: "fish", ans: "물고기" }, { en: "dress", ans: "드레스" }, { en: "away", ans: "떨어져" }, { en: "job", ans: "직업" },
+        { en: "right", ans: "맞는, 오른쪽의" }, { en: "museum", ans: "박물관" }, { en: "lucky", ans: "운이 좋은" }, { en: "excellent", ans: "훌륭한" }, { en: "laugh at", ans: "~을 비웃다" },
+        { en: "thanks to", ans: "~덕분에" }, { en: "tie", ans: "묶다, 매다" }, { en: "smell", ans: "냄새가 나다" }, { en: "leave", ans: "떠나다, 남기다" }, { en: "change", ans: "변화하다" },
+        { en: "fan", ans: "부채, 선풍기" }, { en: "poster", ans: "포스터" }, { en: "wrong", ans: "잘못된" }, { en: "across", ans: "가로질러" }, { en: "volunteer", ans: "자원봉사자" },
+        { en: "type", ans: "유형" }, { en: "great", ans: "훌륭한" }, { en: "together", ans: "함께" }, { en: "hold", ans: "잡다" }, { en: "exit", ans: "출구" },
+        { en: "favorite", ans: "매우 좋아하는" }, { en: "speed", ans: "속도" }, { en: "thing", ans: "물건, 것" }, { en: "stage", ans: "무대" }, { en: "get to", ans: "~에 도착하다" },
+        { en: "action", ans: "행동, 조치" }, { en: "sun", ans: "태양" }, { en: "wish", ans: "바라다, 소원" }, { en: "number", ans: "수, 숫자" }, { en: "careful", ans: "주의 깊은" },
+        { en: "fire", ans: "불, 불꽃" }, { en: "grandparent", ans: "조부모" }, { en: "between", ans: "~사이에" }, { en: "clear", ans: "분명한, 맑은" }, { en: "break", ans: "휴식" },
+        { en: "station", ans: "역, 정류장" }, { en: "south", ans: "남쪽" }, { en: "free", ans: "자유로운" }, { en: "smile", ans: "웃다, 미소 짓다" }, { en: "piece", ans: "조각" },
+        { en: "umbrella", ans: "우산" }, { en: "paper", ans: "종이" }, { en: "ticket", ans: "표" }, { en: "hold on", ans: "기다리다" }, { en: "take turns", ans: "교대로 하다" },
+        { en: "add", ans: "추가하다, 합하다" }, { en: "example", ans: "예, 사례" }, { en: "care", ans: "돌봄" }, { en: "think", ans: "생각하다" }, { en: "manager", ans: "관리자" },
+        { en: "ocean", ans: "대양, 바다" }, { en: "help", ans: "돕다" }, { en: "sunny", ans: "화창한" }, { en: "choose", ans: "고르다" }, { en: "dentist", ans: "치과의사" },
+        { en: "swim", ans: "수영하다" }, { en: "throw", ans: "던지다" }, { en: "front", ans: "앞면" }, { en: "living room", ans: "거실" }, { en: "message", ans: "메시지" },
+        { en: "need", ans: "필요하다" }, { en: "west", ans: "서쪽" }, { en: "rule", ans: "규칙, 규정" }, { en: "ask for", ans: "~을 요구하다" }, { en: "take off", ans: "~을 벗다" },
+        { en: "tell", ans: "말하다" }, { en: "bone", ans: "뼈" }, { en: "stone", ans: "돌" }, { en: "keep", ans: "유지하다" }, { en: "fix", ans: "고치다" },
+        { en: "diary", ans: "일기" }, { en: "mathematics", ans: "수학" }, { en: "below", ans: "아래에" }, { en: "concert", ans: "연주회, 콘서트" }, { en: "fact", ans: "사실" },
+        { en: "moment", ans: "순간, 시점" }, { en: "soon", ans: "곧" }, { en: "park", ans: "공원" }, { en: "triangle", ans: "삼각형" }, { en: "once", ans: "한 번" },
+        { en: "tired", ans: "피곤한" }, { en: "hurt", ans: "다치게 하다" }, { en: "line", ans: "선, 줄" }, { en: "get on", ans: "타다" }, { en: "for free", ans: "무료로" },
+        { en: "also", ans: "또한" }, { en: "activity", ans: "활동" }, { en: "stop", ans: "멈추다" }, { en: "hope", ans: "희망하다" }, { en: "science", ans: "과학" },
+        { en: "cost", ans: "비용" }, { en: "bookstore", ans: "서점" }, { en: "delicious", ans: "맛있는" }, { en: "wood", ans: "나무, 목재" }, { en: "musician", ans: "음악가" },
+        { en: "land", ans: "토지, 땅" }, { en: "mall", ans: "쇼핑몰" }, { en: "point", ans: "요점, 가르키다" }, { en: "role", ans: "역할, 임무" }, { en: "step", ans: "걸음, 단계" },
+        { en: "taste", ans: "맛" }, { en: "text", ans: "본문" }, { en: "moon", ans: "달" }, { en: "run away", ans: "도망가다" }, { en: "line up", ans: "줄을 서다" },
+        { en: "plan", ans: "계획" }, { en: "best", ans: "최고의" }, { en: "carefully", ans: "조심스럽게" }, { en: "forget", ans: "잊다" }, { en: "review", ans: "평론, 복습" },
+        { en: "agree", ans: "동의하다" }, { en: "teen", ans: "십대" }, { en: "above", ans: "보다 위에" }, { en: "scientist", ans: "과학자" }, { en: "surprise", ans: "놀라게 하다" },
+        { en: "other", ans: "다른" }, { en: "magic", ans: "마법" }, { en: "toe", ans: "발가락" }, { en: "skill", ans: "기술" }, { en: "wife", ans: "아내" },
+        { en: "mix", ans: "섞다" }, { en: "just", ans: "단지" }, { en: "tasty", ans: "맛있는" }, { en: "give up", ans: "포기하다" }, { en: "wide", ans: "넓은" },
+        { en: "area", ans: "지역, 구역" }, { en: "band", ans: "밴드, 띠" }, { en: "nail", ans: "손톱, 못" }, { en: "expensive", ans: "비싼" }, { en: "correct", ans: "정확한, 옳은" },
+        { en: "photograph", ans: "사진" }, { en: "along", ans: "~을 따라서" }, { en: "build", ans: "짓다" }, { en: "proud", ans: "자랑스러워하는" }, { en: "shake", ans: "흔들리다, 흔들다" },
+        { en: "ring", ans: "반지, 울리다" }, { en: "shape", ans: "모양" }, { en: "hunt", ans: "사냥하다" }, { en: "drop", ans: "떨어지다, 방울" }, { en: "sunglasses", ans: "선글라스" },
+        { en: "film", ans: "영화" }, { en: "office", ans: "사무실" }, { en: "each other", ans: "서로" }, { en: "few", ans: "거의 없는" }, { en: "danger", ans: "위험" },
+        { en: "camp", ans: "캠프, 야영지" }, { en: "building", ans: "건물" }, { en: "afraid", ans: "두려워하는" }, { en: "basket", ans: "바구니" }, { en: "note", ans: "노트, 메모" },
+        { en: "until", ans: "~까지" }, { en: "singer", ans: "가수" }, { en: "someone", ans: "누구, 어떤 사람" }, { en: "teenager", ans: "십대" }, { en: "musical", ans: "음악의, 뮤지컬" },
+        { en: "bake", ans: "굽다" }, { en: "pot", ans: "솥, 냄비" }, { en: "plant", ans: "식물, 심다" }, { en: "seafood", ans: "해산물" }, { en: "island", ans: "섬" },
+        { en: "grass", ans: "풀" }, { en: "stop by", ans: "잠시 들르다" }, { en: "be proud of", ans: "~을 자랑스러워하다" }, { en: "blow", ans: "불다" }, { en: "cheer", ans: "환호, 응원하다" },
+        { en: "false", ans: "거짓의, 틀린" }, { en: "gas", ans: "기체, 가스" }, { en: "lose", ans: "잃어버리다, 지다" }, { en: "history", ans: "역사" }, { en: "textbook", ans: "교과서" },
+        { en: "through", ans: "지나서, 통하여" }, { en: "visit", ans: "방문하다" }, { en: "count", ans: "(수를) 세다" }, { en: "forest", ans: "숲" }, { en: "hall", ans: "복도, 홀" },
+        { en: "safe", ans: "안전한" }, { en: "pass", ans: "지나가다, 통과하다" }, { en: "shadow", ans: "그림자" }, { en: "miss", ans: "놓치다, 그리워하다" }, { en: "same", ans: "같은, 동일한" },
+        { en: "tail", ans: "꼬리" }, { en: "a little", ans: "조금인, 약간의" }, { en: "fall in love", ans: "사랑에 빠지다" }, { en: "oil", ans: "기름, 석유" }, { en: "difficult", ans: "어려운" },
+        { en: "travel", ans: "여행하다" }, { en: "part", ans: "부분, 일부" }, { en: "mirror", ans: "거울" }, { en: "boring", ans: "지루한, 따분한" }, { en: "examination", ans: "시험" },
+        { en: "check", ans: "확인하다" }, { en: "receive", ans: "받다" }, { en: "different", ans: "다른" }, { en: "enough", ans: "충분한" }, { en: "worry", ans: "걱정하다" },
+        { en: "still", ans: "아직도, 여전히" }, { en: "gym", ans: "체육관" }, { en: "spend", ans: "쓰다, 소비하다" }, { en: "rest", ans: "휴식하다" }, { en: "climb", ans: "오르다" },
+        { en: "lazy", ans: "게으른" }, { en: "cheer up", ans: "격려하다" }, { en: "write down", ans: "~을 적다" }, { en: "chef", ans: "요리사, 주방장" }, { en: "boil", ans: "끓다" },
+        { en: "exciting", ans: "흥미진진한" }, { en: "already", ans: "이미, 벌써" }, { en: "speech", ans: "연설" }, { en: "guess", ans: "추측하다" }, { en: "weight", ans: "무게, 체중" },
+        { en: "anything", ans: "무엇이든" }, { en: "sometimes", ans: "때때로, 가끔" }, { en: "river", ans: "강" }, { en: "farm", ans: "농장" }, { en: "remember", ans: "기억하다" },
+        { en: "interest", ans: "흥미, 관심" }, { en: "most", ans: "최대, 대부분의" }, { en: "place", ans: "장소" }, { en: "company", ans: "회사" }, { en: "space", ans: "우주, 공간" },
+        { en: "health", ans: "건강" }, { en: "hand in", ans: "~을 제출하다" }, { en: "take out", ans: "~을 꺼내다" }, { en: "bored", ans: "지루한" }, { en: "goal", ans: "목표, 골" },
+        { en: "healthy", ans: "건강한" }, { en: "farmer", ans: "농부" }, { en: "pay", ans: "지불하다" }, { en: "stomach", ans: "복부, 배, 위" }, { en: "something", ans: "어떤 것" },
+        { en: "while", ans: "~동안에" }, { en: "beat", ans: "때리다, 이기다" }, { en: "hang", ans: "걸다, 매달다" }, { en: "lovely", ans: "사랑스러운" }, { en: "honest", ans: "정직한" },
+        { en: "understand", ans: "이해하다" }, { en: "interesting", ans: "흥미로운, 재미있는" }, { en: "rope", ans: "밧줄, 로프" }, { en: "pour", ans: "붓다, 퍼붓다" }, { en: "club", ans: "동호회" },
+        { en: "writer", ans: "작가" }, { en: "on time", ans: "제시간에" }, { en: "be worried about", ans: "~에 대해 걱정하다" }, { en: "list", ans: "명단, 목록" }, { en: "project", ans: "프로젝트" },
+        { en: "carry", ans: "나르다, 운반하다" }, { en: "empty", ans: "비어 있는" }, { en: "famous", ans: "유명한" }, { en: "raise", ans: "올리다, 기르다" }, { en: "drink", ans: "마시다" },
+        { en: "behind", ans: "~의 뒤에" }, { en: "stay", ans: "머무르다" }, { en: "another", ans: "또 다른" }, { en: "surprising", ans: "놀라운" }, { en: "outside", ans: "밖의" },
+        { en: "stick", ans: "막대기" }, { en: "vacation", ans: "방학, 휴가" }, { en: "interested", ans: "흥미 있는" }, { en: "dead", ans: "죽은" }, { en: "beef", ans: "소고기" },
+        { en: "excuse", ans: "용서하다" }, { en: "work out", ans: "운동하다" }, { en: "hang out", ans: "어울려 놀다" }, { en: "believe", ans: "믿다" }, { en: "calm", ans: "침착한" },
+        { en: "dangerous", ans: "위험한" }, { en: "festival", ans: "축제" }, { en: "shy", ans: "부끄러워하는" }, { en: "lonely", ans: "외로운" }, { en: "spicy", ans: "매콤한" },
+        { en: "wonder", ans: "궁금하다" }, { en: "solve", ans: "풀다, 해결하다" }, { en: "fail", ans: "실패하다" }, { en: "neighbor", ans: "이웃" }, { en: "ground", ans: "지면, 땅" },
+        { en: "circle", ans: "원" }, { en: "important", ans: "중요한" }, { en: "pond", ans: "연못" }, { en: "role", ans: "역할" }, { en: "deer", ans: "사슴" },
+        { en: "practice", ans: "연습하다" }, { en: "get out of", ans: "~에서 나가다" }, { en: "give it a try", ans: "한번 해보다" }, { en: "bill", ans: "고지서" }, { en: "collect", ans: "수집하다" },
+        { en: "surprised", ans: "놀란" }, { en: "join", ans: "가입하다" }, { en: "blank", ans: "빈칸" }, { en: "problem", ans: "문제" }, { en: "crash", ans: "충돌하다" },
+        { en: "however", ans: "그러나" }, { en: "secret", ans: "비밀" }, { en: "record", ans: "기록" }, { en: "hometown", ans: "고향" }, { en: "race", ans: "경주" },
+        { en: "bowl", ans: "그릇" }, { en: "daily", ans: "매일의" }, { en: "newspaper", ans: "신문" }, { en: "tip", ans: "조언" }, { en: "wonderful", ans: "아주 멋진" },
+        { en: "own", ans: "자신의" }, { en: "be interested in", ans: "~에 관심이 있다" }, { en: "believe in", ans: "~의 존재를 믿다" }, { en: "lift", ans: "들어 올리다" }, { en: "bottom", ans: "바닥" },
+        { en: "hole", ans: "구멍" }, { en: "dialogue", ans: "대화" }, { en: "real", ans: "진짜의" }, { en: "news", ans: "뉴스" }, { en: "jungle", ans: "정글" },
+        { en: "form", ans: "유형" }, { en: "sunlight", ans: "햇빛" }, { en: "contest", ans: "대회" }, { en: "brave", ans: "용감한" }, { en: "hurry", ans: "서두르다" },
+        { en: "magazine", ans: "잡지" }, { en: "welcome", ans: "환영하다" }, { en: "sleepy", ans: "졸린" }, { en: "protect", ans: "보호하다" }, { en: "matter", ans: "문제" },
+        { en: "fast", ans: "빠른" }, { en: "take place", ans: "개최되다" }, { en: "fry", ans: "튀기다, 볶다" }, { en: "advice", ans: "조언, 충고" }, { en: "course", ans: "강좌, 항로" },
+        { en: "habit", ans: "습관, 버릇" }, { en: "sign", ans: "표지판, 서명하다" }, { en: "perfect", ans: "완벽한" }, { en: "heat", ans: "열, 더위" }, { en: "without", ans: "~없이" },
+        { en: "colorful", ans: "다채로운" }, { en: "never", ans: "결코 ~않다" }, { en: "tea", ans: "차" }, { en: "trouble", ans: "문제" }, { en: "okay", ans: "괜찮은" },
+        { en: "honey", ans: "꿀" }, { en: "sport", ans: "스포츠" }, { en: "friendly", ans: "친절한" }, { en: "serve", ans: "제공하다" }, { en: "uniform", ans: "제복" },
+        { en: "all the time", ans: "항상, 늘" }, { en: "for a while", ans: "잠시 동안" }, { en: "field", ans: "들판, 밭" }, { en: "blind", ans: "눈먼" }, { en: "center", ans: "중심" },
+        { en: "headache", ans: "두통" }, { en: "score", ans: "점수" }, { en: "pilot", ans: "조종사" }, { en: "everything", ans: "모든 것" }, { en: "during", ans: "~동안" },
+        { en: "luck", ans: "행운" }, { en: "nickname", ans: "별명" }, { en: "mistake", ans: "실수" }, { en: "greet", ans: "인사하다" }, { en: "sharp", ans: "날카로운" },
+        { en: "usual", ans: "평소의" }, { en: "cough", ans: "기침하다" }, { en: "fashion", ans: "유행 패션" }, { en: "plate", ans: "접시" }, { en: "meal", ans: "식사" },
+        { en: "of course", ans: "물론" }, { en: "on one's own", ans: "스스로" }, { en: "mind", ans: "마음, 정신" }, { en: "win", ans: "이기다" }, { en: "amazing", ans: "놀라운" },
+        { en: "borrow", ans: "빌리다" }, { en: "comic", ans: "만화의" }, { en: "garbage", ans: "쓰레기" }, { en: "sale", ans: "판매" }, { en: "nothing", ans: "아무것도 ~아니다" },
+        { en: "director", ans: "감독" }, { en: "cell phone", ans: "휴대전화" }, { en: "tour", ans: "여행" }, { en: "share", ans: "공유하다" }, { en: "wrap", ans: "싸다, 포장하다" },
+        { en: "energy", ans: "에너지" }, { en: "gather", ans: "모이다" }, { en: "happen", ans: "일어나다" }, { en: "usually", ans: "대개" }, { en: "prize", ans: "상" },
+        { en: "cut down", ans: "줄이다" }, { en: "would like to", ans: "~하고 싶다" }, { en: "joy", ans: "기쁨" }, { en: "award", ans: "상" }, { en: "nurse", ans: "간호사" },
+        { en: "quiet", ans: "조용한" }, { en: "cartoon", ans: "만화" }, { en: "excited", ans: "신이 난" }, { en: "melt", ans: "녹다" }, { en: "grade", ans: "학년, 성적" },
+        { en: "helpful", ans: "도움이 되는" }, { en: "post", ans: "우편, 게시하다" }, { en: "sentence", ans: "문장" }, { en: "trash", ans: "쓰레기" }, { en: "design", ans: "디자인" },
+        { en: "subject", ans: "과목, 주제" }, { en: "match", ans: "경기" }, { en: "village", ans: "마을" }, { en: "insect", ans: "곤충" }, { en: "possible", ans: "가능한" },
+        { en: "count on", ans: "~을 믿다" }, { en: "at the same time", ans: "동시에" }, { en: "event", ans: "행사" }, { en: "nature", ans: "자연" }, { en: "level", ans: "수준" },
+        { en: "create", ans: "창조하다" }, { en: "shout", ans: "소리치다" }, { en: "animation", ans: "애니메이션" }, { en: "cause", ans: "원인" }, { en: "information", ans: "정보" },
+        { en: "designer", ans: "디자이너" }, { en: "pack", ans: "싸다" }, { en: "meeting", ans: "회의" }, { en: "quiz", ans: "퀴즈" }, { en: "wise", ans: "지혜로운" },
+        { en: "fantastic", ans: "환상적인" }, { en: "piece", ans: "한 조각" }, { en: "opinion", ans: "의견" }, { en: "relax", ans: "휴식을 취하다" }, { en: "flat", ans: "평평한" },
+        { en: "throw away", ans: "버리다" }
+    ];
+    let currentWordIdx = 0;
+
+    // ==========================================
+    // 2. 영작 데이터 (교과서 본문 68문장 유지)
+    // ==========================================
+    let sentenceList = [
+        { en: "Welcome back to school, friends!", ko: "학교에 돌아온 것을 환영해, 친구들!" },
+        { en: "Why don't we open up our bags and get to know each other?", ko: "우리 가방을 열고 서로에 대해 알아보는 게 어때?" },
+        { en: "I always bring my headphones in my bag.", ko: "나는 항상 가방에 헤드폰을 가지고 다녀." },
+        { en: "I like to listen to music because it makes me happy.", ko: "음악을 들으면 행복해지기 때문에 나는 음악 듣는 것을 좋아해." },
+        { en: "My best friend, Lucy, and I share playlists and talk about our favorite singers.", ko: "내 가장 친한 친구인 루시와 나는 재생 목록을 공유하고 우리가 가장 좋아하는 가수에 대해 이야기해." },
+        { en: "My favorite singer is Gina and this is her album.", ko: "내가 가장 좋아하는 가수는 지나이고 이것은 그녀의 앨범이야." },
+        { en: "She is the most famous singer in Korea.", ko: "그녀는 한국에서 가장 유명한 가수야." },
+        { en: "I always listen to her songs during lunch time.", ko: "나는 점심시간에 항상 그녀의 노래를 들어." },
+        { en: "I also like the sounds of nature.", ko: "나는 자연의 소리도 좋아해." },
+        { en: "When I need to relax before tests, I listen to raindrops.", ko: "시험 전에 긴장을 풀어야 할 때, 나는 빗방울 소리를 들어." },
+        { en: "This is my soccer bag.", ko: "이것은 내 축구 가방이야." },
+        { en: "My lucky soccer shoes are in the bag.", ko: "내 행운의 축구화가 가방 안에 있어." },
+        { en: "When I wear these shoes, I always win.", ko: "이 신발을 신으면, 나는 항상 이겨." },
+        { en: "So, I have them with me all the time and I keep them clean.", ko: "그래서, 나는 그것들을 항상 가지고 다니고 깨끗하게 유지해." },
+        { en: "I also have this soccer diary in my bag.", ko: "나는 또한 가방에 이 축구 일기장을 가지고 있어." },
+        { en: "All the greatest soccer players write about their training.", ko: "모든 훌륭한 축구 선수들은 그들의 훈련에 대해 글을 써." },
+        { en: "I write about my strong and weak points in my diary.", ko: "나는 내 일기장에 나의 강점과 약점에 대해 써." },
+        { en: "My dream is to become a world-famous soccer player.", ko: "내 꿈은 세계적으로 유명한 축구 선수가 되는 거야." },
+        { en: "Soccer is my life!", ko: "축구는 내 인생이야!" },
+        { en: "I have this cute pouch in my bag.", ko: "나는 가방에 이 귀여운 파우치를 가지고 있어." },
+        { en: "It's my snack pouch.", ko: "그것은 내 간식 파우치야." },
+        { en: "I put candies, jellies, and snack bars in it.", ko: "나는 그 안에 사탕, 젤리, 그리고 스낵바를 넣어둬." },
+        { en: "I like to try out the newest snacks.", ko: "나는 최신 간식들을 맛보는 것을 좋아해." },
+        { en: "These are ramyeon jellies.", ko: "이것들은 라면 젤리야." },
+        { en: "They look like ramyeon but taste sweet.", ko: "그것들은 라면처럼 보이지만 달콤한 맛이 나." },
+        { en: "My friends are also interested in my snacks.", ko: "내 친구들도 내 간식에 관심이 있어." },
+        { en: "So, I bring extra snacks for them.", ko: "그래서, 나는 친구들을 위해 여분의 간식을 가져와." },
+        { en: "I share chocolate bars with Kate for some energy before P.E. class.", ko: "나는 체육 시간 전에 에너지를 얻기 위해 케이트와 초콜릿 바를 나눠 먹어." },
+        { en: "Are you worried about my teeth?", ko: "내 치아가 걱정되니?" },
+        { en: "Don't worry.", ko: "걱정하지 마." },
+        { en: "I don't forget to brush them.", ko: "나는 양치질하는 것을 잊지 않아." },
+        { en: "I always have a toothbrush in my bag.", ko: "나는 항상 가방에 칫솔을 가지고 있어." },
+        { en: "Everyone has a job in my class.", ko: "우리 반에서는 모두가 각자의 역할을 가지고 있어." },
+        { en: "The most popular one is to feed our class pet, Larry, the iguana.", ko: "가장 인기 있는 역할은 우리 반의 반려동물인 이구아나 래리에게 먹이를 주는 거야." },
+        { en: "This week, I have to take care of him.", ko: "이번 주에는 내가 래리를 돌봐야 해." },
+        { en: "It is Friday and I am walking back home.", ko: "금요일이고 나는 집으로 걸어가고 있어." },
+        { en: "I see a woman who is walking with her pet dog.", ko: "나는 반려견과 함께 걷고 있는 한 여자를 보았어." },
+        { en: "I turn around and run back to the classroom.", ko: "나는 뒤돌아서 교실로 다시 뛰어갔어." },
+        { en: "The cage is open, and Larry is gone.", ko: "우리가 열려 있고, 래리가 사라졌어." },
+        { en: "Where is Larry?", ko: "래리는 어디 있지?" },
+        { en: "What should I tell my classmates?", ko: "반 친구들에게 뭐라고 말해야 하지?" },
+        { en: "My mind turns into a worry machine.", ko: "내 마음은 걱정 기계로 변했어." },
+        { en: "I begin to breathe quickly.", ko: "나는 숨을 가쁘게 쉬기 시작해." },
+        { en: "Think, Oliver, think!", ko: "생각해, 올리버, 생각하라고!" },
+        { en: "What should I do?", ko: "나는 어떻게 해야 할까?" },
+        { en: "I have friends who can help me.", ko: "나에게는 나를 도와줄 수 있는 친구들이 있어." },
+        { en: "I call and ask them to come right away.", ko: "나는 전화를 걸어 그들에게 당장 와달라고 부탁해." },
+        { en: "After a while, Mike and Jenny run into the classroom.", ko: "잠시 후, 마이크와 제니가 교실로 달려와." },
+        { en: "\"Don't worry, Oliver. We'll find Larry together,\" Jenny says.", ko: "\"걱정 마, 올리버. 우리가 함께 래리를 찾을 거야.\" 제니가 말해." },
+        { en: "First, Jenny tells me to breathe in and out slowly.", ko: "먼저, 제니는 나에게 천천히 숨을 들이마시고 내쉬라고 말해." },
+        { en: "I feel much calmer.", ko: "나는 훨씬 더 진정되는 것을 느껴." },
+        { en: "Mike says, \"The windows are closed. Larry must still be in here.\"", ko: "마이크가 말해. \"창문이 닫혀 있어. 래리는 틀림없이 아직 이 안에 있을 거야.\"" },
+        { en: "We look everywhere in the classroom, but we can't find Larry.", ko: "우리는 교실 구석구석을 찾아보지만, 래리를 찾을 수 없어." },
+        { en: "\"How about playing the recorder? Larry may come out,\" Mike says.", ko: "\"리코더를 불어보는 건 어때? 래리가 나올지도 몰라.\" 마이크가 말해." },
+        { en: "\"Well, Larry is NOT a snake.", ko: "\"음, 래리는 뱀이 아니야." },
+        { en: "Look! This website says iguanas like dark places.", ko: "봐봐! 이 웹사이트에 이구아나는 어두운 곳을 좋아한다고 나와 있어." },
+        { en: "Let's make the room dark,\" Jenny says.", ko: "방을 어둡게 만들자.\" 제니가 말해." },
+        { en: "So, we turn off the lights and close the curtains.", ko: "그래서, 우리는 불을 끄고 커튼을 쳐." },
+        { en: "We wait, but nothing happens.", ko: "우리는 기다리지만, 아무 일도 일어나지 않아." },
+        { en: "\"Larry must be hungry because he ate nothing today,\" I say.", ko: "\"래리는 오늘 아무것도 먹지 않아서 배가 고플 거야.\" 내가 말해." },
+        { en: "Mike says, \"I have a banana. It's Larry's favorite snack. Let's put it next to the cage.\"", ko: "마이크가 말해. \"나한테 바나나가 있어. 래리가 가장 좋아하는 간식이야. 우리 옆에 놓아두자.\"" },
+        { en: "We wait quietly.", ko: "우리는 조용히 기다려." },
+        { en: "A little later, we hear little footsteps.", ko: "조금 뒤, 우리는 작은 발소리를 들어." },
+        { en: "It is Larry!", ko: "래리야!" },
+        { en: "We find him under the locker which is at the back of the classroom.", ko: "우리는 교실 뒤쪽에 있는 사물함 아래에서 래리를 발견해." },
+        { en: "He slowly walks to the banana and eats it.", ko: "그는 천천히 바나나로 다가가서 그것을 먹어." },
+        { en: "Mike runs quickly and leads Larry into the cage.", ko: "마이크는 재빨리 달려서 래리를 우리 안으로 이끌어." },
+        { en: "We all shout for joy!", ko: "우리 모두는 기쁨의 함성을 질러!" },
+        { en: "And I am the happiest one.", ko: "그리고 내가 가장 행복한 사람이야." }
+    ];
+    let currentSentenceIdx = 0;
+
+    // ==========================================
+    // 3. 문법 분석 데이터 (총 70문항 전체 유지)
+    // ==========================================
+    let parsedGrammarList = [
+        // --- [Step 1: 문장의 기초 (1~10)] ---
+        { ko: "나는 사과를 좋아해.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "like", pos: "동사", role: "서술어" }, { text: "apples", pos: "명사(구)", role: "목적어" } ] },
+        { ko: "그녀는 친절하다.", chunks: [ { text: "She", pos: "대명사", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "kind", pos: "형용사", role: "보어" } ] },
+        { ko: "우리는 영어를 열심히 공부한다.", chunks: [ { text: "We", pos: "대명사", role: "주어" }, { text: "study", pos: "동사", role: "서술어" }, { text: "English", pos: "명사(구)", role: "목적어" }, { text: "hard", pos: "부사", role: "수식어" } ] },
+        { ko: "내 이름은 민호야.", chunks: [ { text: "My name", pos: "명사(구)", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "Minho", pos: "명사(구)", role: "보어" } ] },
+        { ko: "귀여운 고양이가 빨리 달린다.", chunks: [ { text: "The cute cat", pos: "명사(구)", role: "주어" }, { text: "runs", pos: "동사", role: "서술어" }, { text: "fast", pos: "부사", role: "수식어" } ] },
+        { ko: "그들은 학생이다.", chunks: [ { text: "They", pos: "대명사", role: "주어" }, { text: "are", pos: "동사", role: "서술어" }, { text: "students", pos: "명사(구)", role: "보어" } ] },
+        { ko: "나는 피곤해.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "am", pos: "동사", role: "서술어" }, { text: "tired", pos: "형용사", role: "보어" } ] },
+        { ko: "그는 책을 읽는다.", chunks: [ { text: "He", pos: "대명사", role: "주어" }, { text: "reads", pos: "동사", role: "서술어" }, { text: "a book", pos: "명사(구)", role: "목적어" } ] },
+        { ko: "태양은 밝게 빛난다.", chunks: [ { text: "The sun", pos: "명사(구)", role: "주어" }, { text: "shines", pos: "동사", role: "서술어" }, { text: "brightly", pos: "부사", role: "수식어" } ] },
+        { ko: "이것은 나의 새 자전거야.", chunks: [ { text: "This", pos: "대명사", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "my new bike", pos: "명사(구)", role: "보어" } ] },
+
+        // --- [Step 2: 전치사구와 부사 (11~20)] ---
+        { ko: "나는 공원에서 축구를 한다.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "play", pos: "동사", role: "서술어" }, { text: "soccer", pos: "명사(구)", role: "목적어" }, { text: "in the park", pos: "전치사구", role: "수식어" } ] },
+        { ko: "탁자 위의 책은 내 것이다.", chunks: [ { text: "The book", pos: "명사(구)", role: "주어" }, { text: "on the table", pos: "전치사구", role: "수식어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "mine", pos: "대명사", role: "보어" } ] },
+        { ko: "우리는 매일 아침 수영장에 간다.", chunks: [ { text: "We", pos: "대명사", role: "주어" }, { text: "go", pos: "동사", role: "서술어" }, { text: "to the pool", pos: "전치사구", role: "수식어" }, { text: "every morning", pos: "부사", role: "수식어" } ] },
+        { ko: "그는 소파에서 자고 있다.", chunks: [ { text: "He", pos: "대명사", role: "주어" }, { text: "is sleeping", pos: "동사", role: "서술어" }, { text: "on the sofa", pos: "전치사구", role: "수식어" } ] },
+        { ko: "내 가방 안에 연필이 있다.", chunks: [ { text: "A pencil", pos: "명사(구)", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "in my bag", pos: "전치사구", role: "수식어" } ] },
+        { ko: "나는 친구들과 함께 학교에 걷는다.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "walk", pos: "동사", role: "서술어" }, { text: "to school", pos: "전치사구", role: "수식어" }, { text: "with my friends", pos: "전치사구", role: "수식어" } ] },
+        { ko: "그 고양이는 의자 아래에 숨었다.", chunks: [ { text: "The cat", pos: "명사(구)", role: "주어" }, { text: "hid", pos: "동사", role: "서술어" }, { text: "under the chair", pos: "전치사구", role: "수식어" } ] },
+        { ko: "그녀는 일요일에 일찍 일어난다.", chunks: [ { text: "She", pos: "대명사", role: "주어" }, { text: "wakes up", pos: "동사", role: "서술어" }, { text: "early", pos: "부사", role: "수식어" }, { text: "on Sundays", pos: "전치사구", role: "수식어" } ] },
+        { ko: "새들이 하늘에서 노래한다.", chunks: [ { text: "Birds", pos: "명사(구)", role: "주어" }, { text: "sing", pos: "동사", role: "서술어" }, { text: "in the sky", pos: "전치사구", role: "수식어" } ] },
+        { ko: "내 옆에 있는 소년은 내 동생이야.", chunks: [ { text: "The boy", pos: "명사(구)", role: "주어" }, { text: "next to me", pos: "전치사구", role: "수식어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "my brother", pos: "명사(구)", role: "보어" } ] },
+
+        // --- [Step 3: to부정사구와 접속사절 (21~30)] ---
+        { ko: "나는 피자 먹는 것을 원해.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "want", pos: "동사", role: "서술어" }, { text: "to eat pizza", pos: "to부정사구", role: "목적어" } ] },
+        { ko: "책을 읽는 것은 중요하다.", chunks: [ { text: "To read books", pos: "to부정사구", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "important", pos: "형용사", role: "보어" } ] },
+        { ko: "내 취미는 사진을 찍는 것이다.", chunks: [ { text: "My hobby", pos: "명사(구)", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "to take pictures", pos: "to부정사구", role: "보어" } ] },
+        { ko: "비가 올 때, 나는 집에 머문다.", chunks: [ { text: "When it rains", pos: "접속사절", role: "수식어" }, { text: "I", pos: "대명사", role: "주어" }, { text: "stay", pos: "동사", role: "서술어" }, { text: "at home", pos: "전치사구", role: "수식어" } ] },
+        { ko: "나는 내가 시험을 통과할 것이라고 믿어.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "believe", pos: "동사", role: "서술어" }, { text: "that I will pass the test", pos: "접속사절", role: "목적어" } ] },
+        { ko: "피곤했기 때문에, 그는 일찍 잤다.", chunks: [ { text: "Because he was tired", pos: "접속사절", role: "수식어" }, { text: "he", pos: "대명사", role: "주어" }, { text: "went to bed", pos: "동사", role: "서술어" }, { text: "early", pos: "부사", role: "수식어" } ] },
+        { ko: "그녀는 숙제를 끝내기 위해 도서관에 갔다.", chunks: [ { text: "She", pos: "대명사", role: "주어" }, { text: "went", pos: "동사", role: "서술어" }, { text: "to the library", pos: "전치사구", role: "수식어" }, { text: "to finish her homework", pos: "to부정사구", role: "수식어" } ] },
+        { ko: "너는 마실 물을 가지고 있니?", chunks: [ { text: "Do you", pos: "대명사", role: "주어" }, { text: "have", pos: "동사", role: "서술어" }, { text: "water", pos: "명사(구)", role: "목적어" }, { text: "to drink", pos: "to부정사구", role: "수식어" } ] },
+        { ko: "만약 네가 연습한다면, 너는 이길 거야.", chunks: [ { text: "If you practice", pos: "접속사절", role: "수식어" }, { text: "you", pos: "대명사", role: "주어" }, { text: "will win", pos: "동사", role: "서술어" } ] },
+        { ko: "우리는 영화가 끝난 후에 떠났다.", chunks: [ { text: "We", pos: "대명사", role: "주어" }, { text: "left", pos: "동사", role: "서술어" }, { text: "after the movie ended", pos: "접속사절", role: "수식어" } ] },
+
+        // --- [Step 4: 동명사구 (31~40)] ---
+        { ko: "게임을 하는 것은 재미있다.", chunks: [ { text: "Playing games", pos: "동명사구", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "fun", pos: "형용사", role: "보어" } ] },
+        { ko: "나는 음악 듣는 것을 즐긴다.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "enjoy", pos: "동사", role: "서술어" }, { text: "listening to music", pos: "동명사구", role: "목적어" } ] },
+        { ko: "그의 취미는 우표를 모으는 것이다.", chunks: [ { text: "His hobby", pos: "명사(구)", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "collecting stamps", pos: "동명사구", role: "보어" } ] },
+        { ko: "영어를 배우는 것은 쉽지 않다.", chunks: [ { text: "Learning English", pos: "동명사구", role: "주어" }, { text: "is not", pos: "동사", role: "서술어" }, { text: "easy", pos: "형용사", role: "보어" } ] },
+        { ko: "그녀는 숙제하는 것을 끝마쳤다.", chunks: [ { text: "She", pos: "대명사", role: "주어" }, { text: "finished", pos: "동사", role: "서술어" }, { text: "doing her homework", pos: "동명사구", role: "목적어" } ] },
+        { ko: "나는 만화책 읽는 것을 좋아해.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "like", pos: "동사", role: "서술어" }, { text: "reading comic books", pos: "동명사구", role: "목적어" } ] },
+        { ko: "아침을 거르는 것은 건강에 나쁘다.", chunks: [ { text: "Skipping breakfast", pos: "동명사구", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "bad", pos: "형용사", role: "보어" }, { text: "for your health", pos: "전치사구", role: "수식어" } ] },
+        { ko: "그는 농구하는 것을 잘한다.", chunks: [ { text: "He", pos: "대명사", role: "주어" }, { text: "is good at", pos: "동사", role: "서술어" }, { text: "playing basketball", pos: "동명사구", role: "목적어" } ] },
+        { ko: "나는 일찍 일어나는 것을 싫어해.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "hate", pos: "동사", role: "서술어" }, { text: "waking up early", pos: "동명사구", role: "목적어" } ] },
+        { ko: "우리는 축구 하는 것을 멈췄다.", chunks: [ { text: "We", pos: "대명사", role: "주어" }, { text: "stopped", pos: "동사", role: "서술어" }, { text: "playing soccer", pos: "동명사구", role: "목적어" } ] },
+
+        // --- [Step 5: 분사구 (41~50)] ---
+        { ko: "피아노를 치고 있는 소년은 내 동생이다.", chunks: [ { text: "The boy", pos: "명사(구)", role: "주어" }, { text: "playing the piano", pos: "분사구", role: "수식어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "my brother", pos: "명사(구)", role: "보어" } ] },
+        { ko: "나는 공원에서 달리고 있는 개를 보았다.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "saw", pos: "동사", role: "서술어" }, { text: "a dog", pos: "명사(구)", role: "목적어" }, { text: "running in the park", pos: "분사구", role: "수식어" } ] },
+        { ko: "영어로 쓰여진 그 책은 어렵다.", chunks: [ { text: "The book", pos: "명사(구)", role: "주어" }, { text: "written in English", pos: "분사구", role: "수식어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "difficult", pos: "형용사", role: "보어" } ] },
+        { ko: "무대에서 노래하는 소녀는 매우 예쁘다.", chunks: [ { text: "The girl", pos: "명사(구)", role: "주어" }, { text: "singing on the stage", pos: "분사구", role: "수식어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "very pretty", pos: "형용사", role: "보어" } ] },
+        { ko: "벤치에 앉아있는 남자는 우리 아빠야.", chunks: [ { text: "The man", pos: "명사(구)", role: "주어" }, { text: "sitting on the bench", pos: "분사구", role: "수식어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "my dad", pos: "명사(구)", role: "보어" } ] },
+        { ko: "중국에서 만들어진 이 시계는 저렴하다.", chunks: [ { text: "This watch", pos: "명사(구)", role: "주어" }, { text: "made in China", pos: "분사구", role: "수식어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "cheap", pos: "형용사", role: "보어" } ] },
+        { ko: "나는 크게 울고 있는 아기를 쳐다보았다.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "looked at", pos: "동사", role: "서술어" }, { text: "the baby", pos: "명사(구)", role: "목적어" }, { text: "crying loudly", pos: "분사구", role: "수식어" } ] },
+        { ko: "저기 서 있는 경찰관을 봐.", chunks: [ { text: "Look at", pos: "동사", role: "서술어" }, { text: "the police officer", pos: "명사(구)", role: "목적어" }, { text: "standing over there", pos: "분사구", role: "수식어" } ] },
+        { ko: "바람에 날리는 나뭇잎들이 아름답다.", chunks: [ { text: "The leaves", pos: "명사(구)", role: "주어" }, { text: "blowing in the wind", pos: "분사구", role: "수식어" }, { text: "are", pos: "동사", role: "서술어" }, { text: "beautiful", pos: "형용사", role: "보어" } ] },
+        { ko: "파란 옷을 입은 여자가 나의 선생님이다.", chunks: [ { text: "The woman", pos: "명사(구)", role: "주어" }, { text: "dressed in blue", pos: "분사구", role: "수식어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "my teacher", pos: "명사(구)", role: "보어" } ] },
+
+        // --- [Step 6: 교과서 본문 실전 적용 (51~70)] ---
+        { ko: "나는 항상 가방에 헤드폰을 가지고 다녀.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "always", pos: "부사", role: "수식어" }, { text: "bring", pos: "동사", role: "서술어" }, { text: "my headphones", pos: "명사(구)", role: "목적어" }, { text: "in my bag", pos: "전치사구", role: "수식어" } ] },
+        { ko: "내가 가장 좋아하는 가수는 지나야.", chunks: [ { text: "My favorite singer", pos: "명사(구)", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "Gina", pos: "명사(구)", role: "보어" } ] },
+        { ko: "그녀는 한국에서 가장 유명한 가수야.", chunks: [ { text: "She", pos: "대명사", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "the most famous singer", pos: "명사(구)", role: "보어" }, { text: "in Korea", pos: "전치사구", role: "수식어" } ] },
+        { ko: "나는 점심시간에 항상 그녀의 노래를 들어.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "always", pos: "부사", role: "수식어" }, { text: "listen to", pos: "동사", role: "서술어" }, { text: "her songs", pos: "명사(구)", role: "목적어" }, { text: "during lunch time", pos: "전치사구", role: "수식어" } ] },
+        { ko: "나는 또한 자연의 소리도 좋아해.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "also", pos: "부사", role: "수식어" }, { text: "like", pos: "동사", role: "서술어" }, { text: "the sounds of nature", pos: "명사(구)", role: "목적어" } ] },
+        { ko: "이것은 내 축구 가방이야.", chunks: [ { text: "This", pos: "대명사", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "my soccer bag", pos: "명사(구)", role: "보어" } ] },
+        { ko: "내 행운의 축구화가 가방 안에 있어.", chunks: [ { text: "My lucky soccer shoes", pos: "명사(구)", role: "주어" }, { text: "are", pos: "동사", role: "서술어" }, { text: "in the bag", pos: "전치사구", role: "수식어" } ] },
+        { ko: "이 신발을 신으면, 나는 항상 이겨.", chunks: [ { text: "When I wear these shoes", pos: "접속사절", role: "수식어" }, { text: "I", pos: "대명사", role: "주어" }, { text: "always", pos: "부사", role: "수식어" }, { text: "win", pos: "동사", role: "서술어" } ] },
+        { ko: "나는 또한 가방에 이 축구 일기장을 가지고 있어.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "also", pos: "부사", role: "수식어" }, { text: "have", pos: "동사", role: "서술어" }, { text: "this soccer diary", pos: "명사(구)", role: "목적어" }, { text: "in my bag", pos: "전치사구", role: "수식어" } ] },
+        { ko: "모든 훌륭한 축구 선수들은 그들의 훈련에 대해 글을 써.", chunks: [ { text: "All the greatest soccer players", pos: "명사(구)", role: "주어" }, { text: "write", pos: "동사", role: "서술어" }, { text: "about their training", pos: "전치사구", role: "수식어" } ] },
+        { ko: "내 꿈은 세계적으로 유명한 축구 선수가 되는 거야.", chunks: [ { text: "My dream", pos: "명사(구)", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "to become a world-famous soccer player", pos: "to부정사구", role: "보어" } ] },
+        { ko: "축구는 내 인생이야!", chunks: [ { text: "Soccer", pos: "명사(구)", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "my life", pos: "명사(구)", role: "보어" } ] },
+        { ko: "나는 가방에 이 귀여운 파우치를 가지고 있어.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "have", pos: "동사", role: "서술어" }, { text: "this cute pouch", pos: "명사(구)", role: "목적어" }, { text: "in my bag", pos: "전치사구", role: "수식어" } ] },
+        { ko: "그것은 내 간식 파우치야.", chunks: [ { text: "It", pos: "대명사", role: "주어" }, { text: "is", pos: "동사", role: "서술어" }, { text: "my snack pouch", pos: "명사(구)", role: "보어" } ] },
+        { ko: "나는 그 안에 사탕, 젤리, 그리고 스낵바를 넣어둬.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "put", pos: "동사", role: "서술어" }, { text: "candies, jellies, and snack bars", pos: "명사(구)", role: "목적어" }, { text: "in it", pos: "전치사구", role: "수식어" } ] },
+        { ko: "이것들은 라면 젤리야.", chunks: [ { text: "These", pos: "대명사", role: "주어" }, { text: "are", pos: "동사", role: "서술어" }, { text: "ramyeon jellies", pos: "명사(구)", role: "보어" } ] },
+        { ko: "내 친구들도 내 간식에 관심이 있어.", chunks: [ { text: "My friends", pos: "명사(구)", role: "주어" }, { text: "are", pos: "동사", role: "서술어" }, { text: "also", pos: "부사", role: "수식어" }, { text: "interested", pos: "형용사", role: "보어" }, { text: "in my snacks", pos: "전치사구", role: "수식어" } ] },
+        { ko: "나는 케이트와 초콜릿 바를 나눠 먹어.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "share", pos: "동사", role: "서술어" }, { text: "chocolate bars", pos: "명사(구)", role: "목적어" }, { text: "with Kate", pos: "전치사구", role: "수식어" } ] },
+        { ko: "나는 항상 가방에 칫솔을 가지고 있어.", chunks: [ { text: "I", pos: "대명사", role: "주어" }, { text: "always", pos: "부사", role: "수식어" }, { text: "have", pos: "동사", role: "서술어" }, { text: "a toothbrush", pos: "명사(구)", role: "목적어" }, { text: "in my bag", pos: "전치사구", role: "수식어" } ] },
+        { ko: "우리 반에서는 모두가 각자의 역할을 가지고 있어.", chunks: [ { text: "Everyone", pos: "대명사", role: "주어" }, { text: "has", pos: "동사", role: "서술어" }, { text: "a job", pos: "명사(구)", role: "목적어" }, { text: "in my class", pos: "전치사구", role: "수식어" } ] }
+    ];
+
+    let currentGrammarIdx = 0;
+    let grammarStage = 1; // 1: 형태 구분, 2: 문장성분 구분
+    let activeChunkIdx = 0;
+    let grammarUserAnswers = [];
+
+    const posOptions = ["명사(구)", "대명사", "동사", "형용사", "부사", "전치사구", "접속사절", "to부정사구", "동명사구", "분사구"];
+    const roleOptions = ["주어", "서술어", "목적어", "보어", "수식어"];
+
+    // ==========================================
+    // 공통 로직 (기록, 화면전환, 음성 등)
+    // ==========================================
+    function getTodayKey() {
+        const today = new Date();
+        return `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+    }
+
+    function recordProgress(type) {
+        const dateKey = getTodayKey();
+        let history = JSON.parse(localStorage.getItem('surinamu_history')) || {};
+        if (!history[dateKey]) { history[dateKey] = { word: 0, sentence: 0, grammar: 0 }; }
+        history[dateKey][type]++;
+        localStorage.setItem('surinamu_history', JSON.stringify(history));
+    }
+
+    function renderHistory() {
+        const historyList = document.getElementById('history-list');
+        historyList.innerHTML = '';
+        let history = JSON.parse(localStorage.getItem('surinamu_history')) || {};
+        const dates = Object.keys(history).sort((a, b) => new Date(b) - new Date(a));
+        
+        if(dates.length === 0) {
+            historyList.innerHTML = '<p style="color:#A0AEC0; font-weight:bold; margin-top:30px;">아직 학습 기록이 없습니다.<br>문제를 풀면 이곳에 기록됩니다.</p>';
+            return;
+        }
+
+        dates.forEach(date => {
+            const data = history[date];
+            const total = data.word + data.sentence + data.grammar;
+            let stamp = total >= 20 ? '<span class="stamp-excellent">참 잘했어요!</span>' : ''; 
+            const displayDate = date.replace(/-/g, '. ');
+            
+            const card = document.createElement('div');
+            card.className = 'history-card';
+            card.innerHTML = `
+                <div class="history-date">${displayDate} ${stamp}</div>
+                <div class="history-stat">📘 단어 학습: <span style="color:#3182ce;">${data.word}문제</span> 완료</div>
+                <div class="history-stat">📝 영작 훈련: <span style="color:#3182ce;">${data.sentence}문제</span> 완료</div>
+                <div class="history-stat">✅ 문법 분석: <span style="color:#3182ce;">${data.grammar}문제</span> 완료</div>
+            `;
+            historyList.appendChild(card);
+        });
+    }
+
+    function showSection(sectionId, btnElement) {
+        stopLooping(); 
+        document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.menu-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+        if(btnElement) btnElement.classList.add('active');
+        if(sectionId === 'sentence-section') { isLooping = true; playAndLoop(); }
+    }
+
+    function checkAdminPassword() {
+        const pw = prompt("관리자 비밀번호 4자리를 입력하세요.");
+        if (pw === "7777") {
+            showSection('admin-section', null);
+            document.querySelector('.admin-btn').classList.add('active');
+            renderAdminLists();
+        } else if (pw !== null) { alert("비밀번호가 틀렸습니다."); }
+    }
+
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.8; 
+        window.speechSynthesis.speak(utterance);
+    }
+    
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    let isLooping = false;
+    let loopTimeout;
+    function playAndLoop() {
+        if(!isLooping || sentenceList.length === 0) return;
+        window.speechSynthesis.cancel(); 
+        const text = sentenceList[currentSentenceIdx].en;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.8;
+        utterance.onend = function() { if(isLooping) loopTimeout = setTimeout(playAndLoop, 1000); };
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function stopLooping() {
+        isLooping = false;
+        window.speechSynthesis.cancel();
+        clearTimeout(loopTimeout);
+    }
+
+    // ==========================================
+    // 단어 / 영작 / 문법 학습 제어
+    // ==========================================
+    function loadWord() { 
+        if(wordList.length === 0) return;
+        const currentQ = wordList[currentWordIdx];
+        document.getElementById('word-status').innerText = `문제 ${currentWordIdx + 1} / ${wordList.length}`;
+        document.getElementById('word-display').innerText = currentQ.en;
+        const optionsDiv = document.getElementById('word-options');
+        optionsDiv.innerHTML = '';
+
+        let options = [{ text: currentQ.ans, correct: true }];
+        while(options.length < 4) {
+            let randomIdx = Math.floor(Math.random() * wordList.length);
+            let randomAns = wordList[randomIdx].ans;
+            if(!options.find(o => o.text === randomAns)) {
+                options.push({ text: randomAns, correct: false });
+            }
+        }
+        options = shuffleArray(options);
+
+        options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = `${index + 1}. ${opt.text}`;
+            btn.onclick = function() {
+                if(opt.correct) {
+                    btn.classList.add('correct-btn');
+                    recordProgress('word');
+                    setTimeout(() => { nextWord(); }, 500); 
+                } else { 
+                    alert('❌ 틀렸습니다. 다시 생각해보세요!'); speakWord(); 
+                }
+            };
+            optionsDiv.appendChild(btn);
+        });
+        speakWord();
+    }
+    function speakWord() { speak(wordList[currentWordIdx].en); }
+    function nextWord() {
+        if (currentWordIdx + 1 < wordList.length) { currentWordIdx++; loadWord(); } 
+        else { alert('단어 학습을 모두 완료했습니다! 🎉'); }
+    }
+    function jumpToWord() {
+        const num = parseInt(document.getElementById('startNum').value);
+        if (num >= 1 && num <= wordList.length) { currentWordIdx = num - 1; loadWord(); } 
+        else { alert(`1에서 ${wordList.length} 사이의 번호를 입력하세요.`); }
+    }
+
+    function loadSentence() {
+        if(sentenceList.length === 0) return;
+        stopLooping(); 
+        const currentSenObj = sentenceList[currentSentenceIdx];
+        document.getElementById('sentence-status').innerText = `문제 ${currentSentenceIdx + 1} / ${sentenceList.length}`;
+        document.getElementById('sentence-ko-text').innerText = currentSenObj.ko;
+        
+        const answerArea = document.getElementById('answer-area');
+        answerArea.innerHTML = '';
+        answerArea.style.backgroundColor = 'var(--bg-color)';
+        answerArea.style.borderColor = 'var(--main-green)';
+        
+        const scrambledDiv = document.getElementById('scrambled-words');
+        scrambledDiv.innerHTML = '';
+        
+        let words = currentSenObj.en.split(' ');
+        let scrambled = shuffleArray([...words]);
+        
+        scrambled.forEach(word => {
+            const btn = document.createElement('button');
+            btn.className = 'word-block';
+            btn.innerText = word;
+            btn.onclick = function() {
+                if (this.parentElement.id === 'scrambled-words') { answerArea.appendChild(this); } 
+                else { scrambledDiv.appendChild(this); }
+                if (scrambledDiv.children.length === 0) checkSentence();
+            };
+            scrambledDiv.appendChild(btn);
+        });
+        isLooping = true;
+        playAndLoop();
+    }
+    
+    function checkSentence() {
+        const answerArea = document.getElementById('answer-area');
+        const studentSentence = Array.from(answerArea.children).map(btn => btn.innerText).join(' ');
+        if (studentSentence === sentenceList[currentSentenceIdx].en) {
+            answerArea.style.backgroundColor = '#C6F6D5';
+            answerArea.style.borderColor = '#48BB78';
+            recordProgress('sentence'); 
+            stopLooping(); 
+            setTimeout(() => { nextSentence(); }, 800); 
+        } else {
+            answerArea.style.backgroundColor = '#FED7D7';
+            setTimeout(() => { answerArea.style.backgroundColor = 'var(--bg-color)'; }, 400);
+        }
+    }
+    
+    function nextSentence() {
+        if (currentSentenceIdx + 1 < sentenceList.length) { currentSentenceIdx++; loadSentence(); } 
+        else { stopLooping(); alert('영작 학습을 모두 완료했습니다! 🎉'); }
+    }
+
+    function jumpToSentence() {
+        const num = parseInt(document.getElementById('startSenNum').value);
+        if (num >= 1 && num <= sentenceList.length) { currentSentenceIdx = num - 1; loadSentence(); } 
+        else { alert(`1에서 ${sentenceList.length} 사이의 번호를 입력하세요.`); }
+    }
+
+    function loadGrammar() {
+        if(parsedGrammarList.length === 0) return;
+        const currentQ = parsedGrammarList[currentGrammarIdx];
+        
+        document.getElementById('grammar-status').innerText = `문제 ${currentGrammarIdx + 1} / ${parsedGrammarList.length}`;
+        document.getElementById('grammar-ko').innerText = currentQ.ko;
+        
+        const titleEl = document.getElementById('grammar-title');
+        const subTitleEl = document.getElementById('grammar-subtitle');
+        if (grammarStage === 1) {
+            titleEl.innerText = "1단계: 형태(단어/구/절)를 맞춰보세요!";
+            titleEl.style.color = "var(--main-green)";
+            subTitleEl.innerText = "각 덩어리가 어떤 형태인지 아래 버튼에서 고르세요.";
+        } else {
+            titleEl.innerText = "2단계: 문장성분을 맞춰보세요!";
+            titleEl.style.color = "#805AD5";
+            subTitleEl.innerText = "각 덩어리가 문장에서 어떤 역할을 하는지 고르세요.";
+        }
+        
+        const chunksContainer = document.getElementById('grammar-chunks');
+        chunksContainer.innerHTML = '';
+        grammarUserAnswers = new Array(currentQ.chunks.length).fill(null);
+        activeChunkIdx = 0;
+
+        currentQ.chunks.forEach((chunk, idx) => {
+            const chunkEl = document.createElement('div');
+            chunkEl.className = `grammar-chunk ${idx === 0 ? 'active' : ''}`;
+            chunkEl.onclick = () => selectChunk(idx);
+            
+            chunkEl.innerHTML = `
+                <div class="chunk-text">${chunk.text}</div>
+                <div class="chunk-answer" id="chunk-ans-${idx}">?</div>
+            `;
+            chunksContainer.appendChild(chunkEl);
+        });
+
+        const choicesContainer = document.getElementById('grammar-choices');
+        choicesContainer.innerHTML = '';
+        const currentOptions = grammarStage === 1 ? posOptions : roleOptions;
+        
+        currentOptions.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'grammar-choice-btn';
+            btn.innerText = opt;
+            btn.onclick = () => assignGrammarAnswer(opt);
+            choicesContainer.appendChild(btn);
+        });
+    }
+
+    function selectChunk(idx) {
+        document.querySelectorAll('.grammar-chunk').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.grammar-chunk')[idx].classList.add('active');
+        activeChunkIdx = idx;
+    }
+
+    function assignGrammarAnswer(ans) {
+        grammarUserAnswers[activeChunkIdx] = ans;
+        const ansDiv = document.getElementById(`chunk-ans-${activeChunkIdx}`);
+        ansDiv.innerText = ans;
+        ansDiv.style.color = grammarStage === 1 ? 'var(--main-green)' : '#805AD5';
+
+        let nextIdx = activeChunkIdx + 1;
+        if (nextIdx < grammarUserAnswers.length) { selectChunk(nextIdx); }
+    }
+
+    function resetGrammarSelection() {
+        grammarUserAnswers.fill(null);
+        document.querySelectorAll('.chunk-answer').forEach(el => {
+            el.innerText = '?';
+            el.style.color = '#A0AEC0';
+        });
+        document.querySelectorAll('.grammar-chunk').forEach(el => { el.classList.remove('correct', 'error'); });
+        selectChunk(0);
+    }
+
+    function checkGrammar() {
+        if (grammarUserAnswers.includes(null)) {
+            alert('모든 블록의 정답을 선택해주세요!');
+            return;
+        }
+
+        const currentQ = parsedGrammarList[currentGrammarIdx];
+        let allCorrect = true;
+
+        currentQ.chunks.forEach((chunk, idx) => {
+            const correctAns = grammarStage === 1 ? chunk.pos : chunk.role;
+            const chunkEl = document.querySelectorAll('.grammar-chunk')[idx];
+
+            if (grammarUserAnswers[idx] !== correctAns) {
+                allCorrect = false;
+                chunkEl.classList.add('error');
+                setTimeout(() => chunkEl.classList.remove('error'), 800);
+            } else {
+                chunkEl.classList.remove('error');
+                chunkEl.classList.add('correct');
+            }
+        });
+
+        if (allCorrect) {
+            if (grammarStage === 1) {
+                setTimeout(() => {
+                    alert("🎉 완벽합니다! 형태를 잘 찾았으니, 이제 문장에서의 '역할(성분)'을 찾아봅시다.");
+                    grammarStage = 2;
+                    loadGrammar();
+                }, 300);
+            } else {
+                setTimeout(() => {
+                    alert("🎉 훌륭합니다! 다음 문장으로 넘어갑니다.");
+                    recordProgress('grammar'); 
+                    grammarStage = 1;
+                    if (currentGrammarIdx + 1 < parsedGrammarList.length) {
+                        currentGrammarIdx++;
+                        loadGrammar();
+                    } else {
+                        alert("모든 문법 분석 학습을 완료했습니다! 수고하셨습니다 🎊");
+                    }
+                }, 300);
+            }
+        } else {
+            const firstErrorIdx = grammarUserAnswers.findIndex((ans, idx) => ans !== (grammarStage === 1 ? currentQ.chunks[idx].pos : currentQ.chunks[idx].role));
+            if(firstErrorIdx !== -1) selectChunk(firstErrorIdx);
+        }
+    }
+
+    function jumpToGrammar() {
+        const num = parseInt(document.getElementById('startGrammarNum').value);
+        if (num >= 1 && num <= parsedGrammarList.length) {
+            currentGrammarIdx = num - 1;
+            grammarStage = 1;
+            loadGrammar();
+        } else {
+            alert(`1에서 ${parsedGrammarList.length} 사이의 번호를 입력하세요.`);
+        }
+    }
+
+    function renderAdminLists() {
+        const sList = document.getElementById('admin-sentence-list');
+        sList.innerHTML = '';
+        sentenceList.forEach((senObj, idx) => {
+            const item = document.createElement('div');
+            item.className = 'admin-list-item';
+            item.innerHTML = `<div><strong>[${idx + 1}]</strong> ${senObj.en}<br><span style="color:#C53030;">${senObj.ko}</span></div>
+                              <button class="delete-btn" onclick="deleteSentence(${idx})">삭제</button>`;
+            sList.appendChild(item);
+        });
+    }
+
+    function deleteSentence(idx) {
+        if(confirm('삭제하시겠습니까?')) {
+            sentenceList.splice(idx, 1);
+            if(currentSentenceIdx >= sentenceList.length) currentSentenceIdx = Math.max(0, sentenceList.length - 1);
+            renderAdminLists(); loadSentence();
+        }
+    }
+    
+    function addSentence() {
+        const en = document.getElementById('admin-sentence-en').value.trim();
+        const ko = document.getElementById('admin-sentence-ko').value.trim();
+        if(!en || !ko) { alert('영어 문장과 한글 뜻을 모두 입력해주세요!'); return; }
+        sentenceList.push({ en: en, ko: ko }); 
+        document.getElementById('admin-sentence-en').value = '';
+        document.getElementById('admin-sentence-ko').value = '';
+        renderAdminLists(); loadSentence();
+        alert('추가되었습니다.');
+    }
+
+    window.onload = function() {
+        loadWord();
+        loadSentence(); 
+        loadGrammar();
+        renderAdminLists();
+    };
+</script>
+
+</body>
+</html>
