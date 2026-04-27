@@ -8,21 +8,27 @@
         :root {
             --main-color: #6B46C1; /* 중등 레벨에 맞춘 고급스러운 퍼플/인디고 톤 */
             --accent-color: #9F7AEA;
-            --bg-color: #FAF5FF;
+            --bg-color: #F7F2FF;
+            --soft-color: #FAF5FF;
+            --line-color: #E9D8FD;
+            --success-color: #38A169;
+            --success-dark: #276749;
             --text-dark: #2D3748;
             --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
         }
 
-        body { font-family: 'Pretendard', sans-serif; text-align: center; background-color: var(--bg-color); margin: 0; padding: 20px; color: var(--text-dark); }
+        body { font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; text-align: center; background: radial-gradient(circle at top, #EFE3FF 0, var(--bg-color) 42%, #FFFFFF 100%); margin: 0; padding: 20px; color: var(--text-dark); }
         
-        #app-container { max-width: 500px; margin: 0 auto; background: white; border-radius: 30px; box-shadow: var(--box-shadow); overflow: hidden; padding-bottom: 30px;}
+        #app-container { max-width: 560px; margin: 0 auto; background: white; border-radius: 30px; box-shadow: var(--box-shadow); overflow: hidden; padding-bottom: 30px;}
         
-        .app-header { background: linear-gradient(135deg, #6B46C1, #9F7AEA); color: white; padding: 40px 20px; text-align: center; }
-        .app-header h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+        .app-header { background: linear-gradient(135deg, #4C1D95, #7C3AED 55%, #A78BFA); color: white; padding: 42px 22px; text-align: center; position: relative; overflow: hidden; }
+        .app-header::after { content:""; position:absolute; width:180px; height:180px; border-radius:999px; background:rgba(255,255,255,0.13); right:-55px; top:-70px; }
+        .school-badge { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,0.18); font-size:13px; font-weight:800; margin-bottom:12px; }
+        .app-header h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -1px; }
         .app-header p { margin: 10px 0 0 0; font-size: 14px; opacity: 0.9; }
 
-        .nav-container { display: flex; justify-content: space-around; padding: 15px; background: #EDF2F7; border-bottom: 1px solid #E2E8F0; }
-        .menu-btn { flex: 1; margin: 0 5px; padding: 12px; cursor: pointer; border: none; border-radius: 12px; background: white; color: #4A5568; font-weight: bold; font-size: 14px; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .nav-container { display: grid; grid-template-columns: repeat(4, 1fr); padding: 15px; background: #EDF2F7; border-bottom: 1px solid #E2E8F0; }
+        .menu-btn { margin: 0; padding: 12px; cursor: pointer; border: none; border-radius: 12px; background: white; color: #4A5568; font-weight: bold; font-size: 14px; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .menu-btn.active { background-color: var(--main-color); color: white; box-shadow: 0 4px 10px rgba(107, 70, 193, 0.3); }
 
         .section { display: none; padding: 20px; animation: fadeIn 0.4s; }
@@ -36,7 +42,7 @@
         .go-btn:active { transform: scale(0.95); }
 
         /* 단어 리스트 디자인 */
-        .word-card { text-align: left; background: white; border: 2px solid #EDF2F7; padding: 15px; margin-bottom: 12px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
+        .word-card { text-align: left; background: linear-gradient(180deg, #FFFFFF, #FFFCFF); border: 2px solid #EDF2F7; padding: 15px; margin-bottom: 12px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
         .word-card:hover { border-color: var(--accent-color); }
         .word-info { flex-grow: 1; }
         .word-en { font-size: 19px; font-weight: 900; color: #2D3748; }
@@ -57,20 +63,55 @@
         /* 기록 디자인 */
         .history-item { background: white; border: 2px solid #E2E8F0; border-radius: 15px; padding: 15px; margin-bottom: 12px; text-align: left; }
         .history-date { font-weight: 900; color: var(--main-color); font-size: 18px; margin-bottom: 5px; border-bottom: 2px solid #EDF2F7; padding-bottom: 8px; }
+        /* 철자쓰기 테스트 디자인 */
+        .spell-meaning-box { font-size: 2.2rem; font-weight: 900; color: var(--main-color); margin: 20px 0 10px 0; min-height: 60px; line-height: 1.3; word-break: break-word; }
+        .spell-hint { font-size: 14px; color: #718096; margin-bottom: 16px; font-weight: bold; }
+        .spell-input-wrap { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 14px; }
+        .spell-input { flex: 1; max-width: 280px; padding: 14px 16px; font-size: 18px; font-weight: bold; border: 2px solid #CBD5E0; border-radius: 14px; outline: none; text-align: center; transition: 0.2s; letter-spacing: 2px; }
+        .spell-input:focus { border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(66,153,225,0.15); }
+        .spell-input.spell-ok { border-color: var(--success-color); background: #F0FFF4; color: var(--success-dark); }
+        .spell-input.spell-fail { border-color: #E53E3E; background: #FFF5F5; animation: shake 0.4s; }
+        .spell-submit-btn { padding: 14px 18px; background: var(--main-color); color: white; border: none; border-radius: 14px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .spell-submit-btn:active { transform: scale(0.95); background: var(--main-color); }
+        .spell-feedback { font-size: 16px; font-weight: 900; min-height: 28px; margin-bottom: 8px; transition: 0.3s; }
+        .spell-answer-reveal { font-size: 15px; color: #718096; margin-bottom: 16px; min-height: 22px; }
+        .spell-nav { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+        .spell-nav-btn { flex: 1; max-width: 140px; padding: 12px; border: none; border-radius: 12px; font-weight: bold; font-size: 15px; cursor: pointer; transition: 0.2s; }
+        .spell-prev-btn { background: #EDF2F7; color: #4A5568; }
+        .spell-next-btn { background: var(--main-color); color: white; }
+        .spell-nav-btn:active { transform: scale(0.95); }
+        .spell-score-bar { display: flex; justify-content: center; gap: 20px; background: var(--soft-color); border-radius: 12px; padding: 10px 15px; margin-bottom: 16px; font-size: 14px; font-weight: bold; color: var(--main-color); border: 1px solid var(--line-color); }
+        .spell-score-bar span { color: var(--main-color); font-size: 16px; }
+        .spell-word-counter { font-size: 13px; color: #A0AEC0; font-weight: bold; margin-bottom: 6px; }
+        .spell-hint-btn { background: none; border: 1px dashed #CBD5E0; border-radius: 8px; padding: 5px 12px; font-size: 13px; color: #718096; cursor: pointer; margin-bottom: 10px; transition: 0.2s; }
+        .spell-hint-btn:hover { background: #EDF2F7; }
+
+        .tip-card { text-align:left; background:#FFF7ED; border:1px solid #FED7AA; color:#9A3412; border-radius:16px; padding:12px 14px; font-size:13px; font-weight:700; margin-bottom:14px; line-height:1.5; }
+        @media (max-width: 520px) {
+            body { padding: 10px; }
+            #app-container { border-radius: 22px; }
+            .nav-container { grid-template-columns: repeat(2, 1fr); }
+            .test-q-box { font-size: 2.7rem; }
+            .spell-meaning-box { font-size: 1.7rem; }
+            .spell-input-wrap { flex-direction: column; }
+            .spell-input, .spell-submit-btn { width: 100%; max-width: none; }
+        }
     </style>
 </head>
 <body>
 
 <div id="app-container">
     <div class="app-header">
-        <h1>🌳 중등 베이직 레벨2</h1>
-        <p>수리나무 학원 스마트 단어장</p>
+        <div class="school-badge">🌳 수리나무학원</div>
+        <h1>중등 베이직 레벨2</h1>
+        <p>스마트 단어장 · 뜻 테스트 · 철자쓰기</p>
     </div>
 
     <div class="nav-container">
         <button class="menu-btn active" onclick="changeTab('list-tab', this)">1. 단어장</button>
-        <button class="menu-btn" onclick="changeTab('test-tab', this)">2. 테스트</button>
-        <button class="menu-btn" onclick="changeTab('history-tab', this); showHistory();">3. 기록</button>
+        <button class="menu-btn" onclick="changeTab('test-tab', this)">2. 뜻 테스트</button>
+        <button class="menu-btn" onclick="changeTab('spell-tab', this)">3. 철자쓰기</button>
+        <button class="menu-btn" onclick="changeTab('history-tab', this); showHistory();">4. 기록</button>
     </div>
 
     <div id="list-tab" class="section active">
@@ -79,7 +120,8 @@
             <input type="number" id="listStart" value="1" min="1" max="800">
             <button class="go-btn" onclick="loadList()">30개 보기 🚀</button>
         </div>
-        <p style="font-size: 13px; color: #718096; margin-bottom: 15px; font-weight: bold;">입력한 번호부터 아래로 30개 단어를 보여줍니다.</p>
+        <p style="font-size: 13px; color: #718096; margin-bottom: 15px; font-weight: bold;">번호부터 아래로 30개 단어를 보여줍니다.</p>
+        <div class="tip-card">💡 단어장/테스트/철자쓰기 모두 시작 번호를 입력하면 30개 단위로 학습할 수 있습니다.</div>
         <div id="list-content"></div>
     </div>
 
@@ -94,6 +136,35 @@
         <button onclick="speakTestWord()" style="background:none; border:none; cursor:pointer; font-size:24px; margin-bottom:20px;">🔊 다시 듣기</button>
         <div id="test-options" class="option-list"></div>
     </div>
+
+    <div id="spell-tab" class="section">
+        <div class="setup-box">
+            <strong>시작 번호:</strong>
+            <input type="number" id="spellStart" value="1" min="1" max="800">
+            <button class="go-btn" onclick="loadSpellTest()">찾기 🔍</button>
+        </div>
+        <div class="spell-score-bar">
+            정답 <span id="spell-correct-count">0</span> &nbsp;|&nbsp; 오답 <span id="spell-wrong-count">0</span> &nbsp;|&nbsp; 남은 문제 <span id="spell-remain-count">30</span>
+        </div>
+        <div id="spell-progress" class="spell-word-counter">문제 1 / 30</div>
+        <div id="spell-meaning" class="spell-meaning-box">단어 뜻이 표시됩니다</div>
+        <div class="spell-hint" id="spell-char-hint"></div>
+        <button class="spell-hint-btn" onclick="showSpellHint()">💡 힌트 (첫 글자)</button>
+        <div class="spell-input-wrap">
+            <input type="text" class="spell-input" id="spell-input" placeholder="영어 철자를 입력하세요" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter') checkSpell()">
+            <button class="spell-submit-btn" onclick="checkSpell()">확인 ✓</button>
+        </div>
+        <div id="spell-feedback" class="spell-feedback"></div>
+        <div id="spell-answer-reveal" class="spell-answer-reveal"></div>
+        <div style="margin-bottom:10px;">
+            <button onclick="speakSpellWord()" style="background:none; border:none; cursor:pointer; font-size:22px;">🔊 발음 듣기</button>
+        </div>
+        <div class="spell-nav">
+            <button class="spell-nav-btn spell-prev-btn" onclick="moveSpell(-1)">◀ 이전</button>
+            <button class="spell-nav-btn spell-next-btn" onclick="moveSpell(1)">다음 ▶</button>
+        </div>
+    </div>
+
 
     <div id="history-tab" class="section">
         <h3 style="color: var(--main-color); margin-top:0;">📅 날짜별 학습 현황</h3>
@@ -367,6 +438,12 @@
         window.speechSynthesis.cancel();
     }
 
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, ch => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+    }
+
     // 1. 단어 리스트 로드
     function loadList() {
         const startNum = parseInt(document.getElementById('listStart').value) || 1;
@@ -385,9 +462,10 @@
                     <span class="word-en">${w.num}. ${w.en}</span>
                     <div class="word-ko">${w.ko}</div>
                 </div>
-                <button class="speak-btn" onclick="speakText('${w.en}')">🔊</button>
+                <button class="speak-btn" data-word="${escapeHtml(w.en)}">🔊</button>
             `;
             container.appendChild(div);
+            div.querySelector('.speak-btn').onclick = () => speakText(w.en);
         }
         if(wordList[startIdx]) speakText(wordList[startIdx].en);
     }
@@ -483,10 +561,158 @@
         });
     }
 
+    // ==========================================
+    // 4. 철자쓰기 테스트
+    // ==========================================
+    let spellWords = [];
+    let spellIdx = 0;
+    let spellCorrect = 0;
+    let spellWrong = 0;
+    let spellAnswered = []; // 각 문제 답변 여부: null | 'correct' | 'wrong'
+    let spellHintShown = false;
+
+
+    function normalizeAnswer(text) {
+        return String(text).toLowerCase().trim().replace(/\s+/g, ' ');
+    }
+
+    function getAcceptedSpellAnswers(answer) {
+        const base = normalizeAnswer(answer);
+        const noParen = normalizeAnswer(answer.replace(/\(.*?\)/g, ''));
+        const noBracket = normalizeAnswer(answer.replace(/\[.*?\]/g, ''));
+        const firstSlash = normalizeAnswer(answer.replace(/[()[\]]/g, '').split('/')[0]);
+        return [...new Set([base, noParen, noBracket, firstSlash].filter(Boolean))];
+    }
+
+    function letterCount(text) {
+        return String(text).replace(/\s+/g, '').length;
+    }
+
+    function loadSpellTest() {
+        const startNum = parseInt(document.getElementById('spellStart').value) || 1;
+        const startIdx = Math.max(0, startNum - 1);
+        const endIdx = Math.min(startIdx + 30, wordList.length);
+        spellWords = wordList.slice(startIdx, endIdx);
+        spellIdx = 0;
+        spellCorrect = 0;
+        spellWrong = 0;
+        spellAnswered = new Array(spellWords.length).fill(null);
+        updateSpellScoreBar();
+        renderSpellQuestion();
+    }
+
+    function renderSpellQuestion() {
+        if (spellWords.length === 0) return;
+        const w = spellWords[spellIdx];
+        document.getElementById('spell-progress').innerText = `문제 ${spellIdx + 1} / ${spellWords.length}`;
+        document.getElementById('spell-meaning').innerText = w.ko;
+        document.getElementById('spell-char-hint').innerText = `(${letterCount(w.en)}글자 · 띄어쓰기/하이픈도 확인)`;
+        document.getElementById('spell-feedback').innerText = '';
+        document.getElementById('spell-feedback').style.color = '';
+        document.getElementById('spell-answer-reveal').innerText = '';
+        document.getElementById('spell-input').value = '';
+        document.getElementById('spell-input').className = 'spell-input';
+        document.getElementById('spell-input').disabled = false;
+        spellHintShown = false;
+
+        // 이미 답한 문제면 상태 복원
+        const answered = spellAnswered[spellIdx];
+        if (answered === 'correct') {
+            document.getElementById('spell-feedback').innerText = '✅ 정답!';
+            document.getElementById('spell-feedback').style.color = '#276749';
+            document.getElementById('spell-input').value = w.en;
+            document.getElementById('spell-input').className = 'spell-input spell-ok';
+            document.getElementById('spell-input').disabled = true;
+        } else if (answered === 'wrong') {
+            document.getElementById('spell-feedback').innerText = '❌ 오답';
+            document.getElementById('spell-feedback').style.color = '#C53030';
+            document.getElementById('spell-answer-reveal').innerText = `정답: ${w.en}`;
+            document.getElementById('spell-input').className = 'spell-input spell-fail';
+            document.getElementById('spell-input').disabled = true;
+        }
+        document.getElementById('spell-input').focus();
+    }
+
+    function checkSpell() {
+        if (spellWords.length === 0) return;
+        const w = spellWords[spellIdx];
+        if (spellAnswered[spellIdx] !== null) {
+            // 이미 답한 경우 다음으로
+            if (spellIdx < spellWords.length - 1) { spellIdx++; renderSpellQuestion(); }
+            return;
+        }
+        const userInput = normalizeAnswer(document.getElementById('spell-input').value);
+        const answers = getAcceptedSpellAnswers(w.en);
+        const isCorrect = answers.includes(userInput);
+
+        if (isCorrect) {
+            document.getElementById('spell-feedback').innerText = '✅ 정답!';
+            document.getElementById('spell-feedback').style.color = '#276749';
+            document.getElementById('spell-input').className = 'spell-input spell-ok';
+            document.getElementById('spell-input').disabled = true;
+            spellAnswered[spellIdx] = 'correct';
+            spellCorrect++;
+            saveSpellScore();
+        } else {
+            document.getElementById('spell-feedback').innerText = '❌ 오답!';
+            document.getElementById('spell-feedback').style.color = '#C53030';
+            document.getElementById('spell-input').className = 'spell-input spell-fail';
+            document.getElementById('spell-answer-reveal').innerText = `정답: ${w.en}`;
+            document.getElementById('spell-input').disabled = true;
+            spellAnswered[spellIdx] = 'wrong';
+            spellWrong++;
+            speakText(w.en);
+        }
+        updateSpellScoreBar();
+        // 자동으로 1초 후 다음 문제 (마지막 아닐 때)
+        if (spellIdx < spellWords.length - 1) {
+            setTimeout(() => { spellIdx++; renderSpellQuestion(); }, 1200);
+        } else {
+            setTimeout(() => {
+                const total = spellWords.length;
+                alert(`🎉 철자쓰기 완료!\n정답: ${spellCorrect} / ${total}\n오답: ${spellWrong} / ${total}`);
+            }, 1200);
+        }
+    }
+
+    function moveSpell(dir) {
+        spellIdx = Math.max(0, Math.min(spellWords.length - 1, spellIdx + dir));
+        renderSpellQuestion();
+    }
+
+    function showSpellHint() {
+        if (spellWords.length === 0) return;
+        if (spellAnswered[spellIdx] !== null) return;
+        const w = spellWords[spellIdx];
+        if (!spellHintShown) {
+            document.getElementById('spell-char-hint').innerText = `첫 글자: "${w.en[0]}" (${letterCount(w.en)}글자)`;
+            spellHintShown = true;
+        }
+    }
+
+    function speakSpellWord() {
+        if (spellWords.length > 0) speakText(spellWords[spellIdx].en);
+    }
+
+    function updateSpellScoreBar() {
+        const remain = spellWords.length - spellAnswered.filter(a => a !== null).length;
+        document.getElementById('spell-correct-count').innerText = spellCorrect;
+        document.getElementById('spell-wrong-count').innerText = spellWrong;
+        document.getElementById('spell-remain-count').innerText = remain;
+    }
+
+    function saveSpellScore() {
+        const date = new Date().toLocaleDateString();
+        let scores = JSON.parse(localStorage.getItem('mid-basic-lv2-history')) || {};
+        scores[date] = (scores[date] || 0) + 1;
+        localStorage.setItem('mid-basic-lv2-history', JSON.stringify(scores));
+    }
+
     // 초기 실행
     window.onload = () => {
         loadList();
         loadTest();
+        loadSpellTest();
     };
 </script>
 </body>
