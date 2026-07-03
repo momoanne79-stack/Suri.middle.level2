@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>중등 베이직 레벨2</title>
+    <title>워드마스터 중등실력</title>
     <style>
         :root {
             --main-color: #6B46C1; /* 중등 레벨에 맞춘 고급스러운 퍼플/인디고 톤 */
@@ -103,7 +103,7 @@
 <div id="app-container">
     <div class="app-header">
         <div class="school-badge">🌳 수리나무학원</div>
-        <h1>중등 베이직 레벨2</h1>
+        <h1>워드마스터 중등실력</h1>
         <p>스마트 단어장 · 뜻 테스트 · 철자쓰기</p>
     </div>
 
@@ -117,7 +117,7 @@
     <div id="list-tab" class="section active">
         <div class="setup-box">
             <strong>시작 번호:</strong>
-            <input type="number" id="listStart" value="1" min="1" max="800">
+            <input type="number" id="listStart" value="1" min="1" max="1200">
             <button class="go-btn" onclick="loadList()">30개 보기 🚀</button>
         </div>
         <p style="font-size: 13px; color: #718096; margin-bottom: 15px; font-weight: bold;">번호부터 아래로 30개 단어를 보여줍니다.</p>
@@ -128,10 +128,10 @@
     <div id="test-tab" class="section">
         <div class="setup-box">
             <strong>테스트 이동:</strong>
-            <input type="number" id="testStart" value="1" min="1" max="800">
+            <input type="number" id="testStart" value="1" min="1" max="1200">
             <button class="go-btn" onclick="jumpToTest()">이동</button>
         </div>
-        <div id="progress-text" style="font-weight: 800; color: #A0AEC0; margin-bottom: 10px;">문제 1 / 800</div>
+        <div id="progress-text" style="font-weight: 800; color: #A0AEC0; margin-bottom: 10px;">문제 1 / 1200</div>
         <div id="test-word" class="test-q-box">Word</div>
         <button onclick="speakTestWord()" style="background:none; border:none; cursor:pointer; font-size:24px; margin-bottom:20px;">🔊 다시 듣기</button>
         <div id="test-options" class="option-list"></div>
@@ -140,7 +140,7 @@
     <div id="spell-tab" class="section">
         <div class="setup-box">
             <strong>시작 번호:</strong>
-            <input type="number" id="spellStart" value="1" min="1" max="800">
+            <input type="number" id="spellStart" value="1" min="1" max="1200">
             <button class="go-btn" onclick="loadSpellTest()">찾기 🔍</button>
         </div>
         <div class="spell-score-bar">
@@ -175,7 +175,7 @@
 
 <script>
     // ==========================================
-    // 1. 단어 데이터 (중등 베이직 레벨2 - 800단어)
+    // 1. 단어 데이터 (중등 실력 - 1200단어)
     // ==========================================
     const rawWordList = [
         { en: "wise", ans: "지혜로운" }, { en: "foolish", ans: "어리석은" }, { en: "proud", ans: "자랑스러운" }, { en: "honest", ans: "정직한" }, { en: "careful", ans: "주의 깊은" },
@@ -322,102 +322,102 @@
         { en: "sleeping bag", ans: "침낭" }, { en: "campfire", ans: "캠프파이어" }, { en: "fishing rod", ans: "낚싯대" }, { en: "sail", ans: "항해하다, 돛" }, { en: "amusement", ans: "오락, 놀이" },
         { en: "merry-go-round", ans: "회전목마" }, { en: "flea market", ans: "벼룩시장" }, { en: "botanical garden", ans: "식물원" }, { en: "aquarium", ans: "수족관" }, { en: "thermos", ans: "보온병" },
         { en: "peak", ans: "봉우리, 절정" }, { en: "rapids", ans: "급류" }, { en: "get together", ans: "모이다" }, { en: "because of", ans: "~때문에" }, { en: "be filled with", ans: "~로 가득 차다" },
-        { en: "flood", ans: "홍수" }, { en: "hurricane", ans: "허리케인" }, { en: "thunder", ans: "천둥" }, { en: "lightning", ans: "번개" }, { en: "creature", ans: "생물" },
-        { en: "valley", ans: "계곡" }, { en: "polar", ans: "북극의, 극지방의" }, { en: "disaster", ans: "재난" }, { en: "earthquake", ans: "지진" }, { en: "emergency", ans: "응급상황" },
-        { en: "rescue", ans: "구조하다" }, { en: "survive", ans: "살아남다" }, { en: "destroy", ans: "파괴하다" }, { en: "damage", ans: "피해, 손상" }, { en: "ruin", ans: "망치다, 파멸" },
-        { en: "environment", ans: "환경" }, { en: "pollute", ans: "오염시키다" }, { en: "protect", ans: "보호하다" }, { en: "recycle", ans: "재활용하다" }, { en: "trash", ans: "쓰레기" },
-        { en: "global", ans: "지구의, 세계적인" }, { en: "warming", ans: "온난화" }, { en: "climate", ans: "기후" }, { en: "weather", ans: "날씨" }, { en: "temperature", ans: "온도" },
-        { en: "drop", ans: "떨어지다, 방울" }, { en: "rise", ans: "오르다, 상승" }, { en: "be aware of", ans: "~을 인지하다" }, { en: "run out of", ans: "~이 다 떨어지다" }, { en: "result in", ans: "그 결과 ~가 되다" },
-        { en: "universe", ans: "우주" }, { en: "planet", ans: "행성" }, { en: "earth", ans: "지구" }, { en: "moon", ans: "달" }, { en: "solar", ans: "태양의" },
-        { en: "system", ans: "시스템, 체계" }, { en: "star", ans: "별" }, { en: "space", ans: "우주, 공간" }, { en: "alien", ans: "외계인, 외국의" }, { en: "satellite", ans: "위성" },
-        { en: "rocket", ans: "로켓" }, { en: "launch", ans: "발사하다, 시작하다" }, { en: "orbit", ans: "궤도" }, { en: "explore", ans: "탐험하다" }, { en: "discover", ans: "발견하다" },
-        { en: "invent", ans: "발명하다" }, { en: "technology", ans: "기술" }, { en: "machine", ans: "기계" }, { en: "device", ans: "장치" }, { en: "screen", ans: "화면" },
-        { en: "smart", ans: "똑똑한" }, { en: "digital", ans: "디지털의" }, { en: "network", ans: "네트워크, 망" }, { en: "connect", ans: "연결하다" }, { en: "battery", ans: "배터리" },
-        { en: "charge", ans: "충전하다, 요금" }, { en: "attach", ans: "붙이다, 첨부하다" }, { en: "click", ans: "클릭하다" }, { en: "depend on", ans: "~에 의존하다" }, { en: "make use of", ans: "~을 이용하다" },
-        { en: "culture", ans: "문화" }, { en: "tradition", ans: "전통" }, { en: "custom", ans: "관습, 풍습" }, { en: "habit", ans: "습관" }, { en: "greeting", ans: "인사" },
-        { en: "bow", ans: "인사하다, 활" }, { en: "respect", ans: "존경, 존중하다" }, { en: "polite", ans: "예의 바른" }, { en: "rude", ans: "무례한" }, { en: "behavior", ans: "행동" },
-        { en: "action", ans: "행동, 조치" }, { en: "attitude", ans: "태도" }, { en: "mind", ans: "마음, 정신" }, { en: "spirit", ans: "영혼, 정신" }, { en: "belief", ans: "믿음, 신념" },
-        { en: "religion", ans: "종교" }, { en: "temple", ans: "사원, 절" }, { en: "church", ans: "교회" }, { en: "pray", ans: "기도하다" }, { en: "cross", ans: "십자가, 건너다" },
-        { en: "magic", ans: "마술, 마법" }, { en: "mystery", ans: "미스터리, 신비" }, { en: "ghost", ans: "유령" }, { en: "myth", ans: "신화" }, { en: "legend", ans: "전설" },
-        { en: "symbol", ans: "상징" }, { en: "meaning", ans: "의미" }, { en: "stand for", ans: "~을 상징하다" }, { en: "pass down", ans: "물려주다" }, { en: "focus on", ans: "~에 집중하다" },
-        { en: "society", ans: "사회" }, { en: "citizen", ans: "시민" }, { en: "community", ans: "공동체, 지역사회" }, { en: "public", ans: "공공의, 대중" }, { en: "local", ans: "지역의" },
-        { en: "neighbor", ans: "이웃" }, { en: "crowd", ans: "군중" }, { en: "gather", ans: "모이다" }, { en: "population", ans: "인구" }, { en: "individual", ans: "개인, 개별적인" },
-        { en: "human", ans: "인간" }, { en: "race", ans: "인종, 경주" }, { en: "difference", ans: "차이" }, { en: "equal", ans: "평등한, 같은" }, { en: "fair", ans: "공정한" },
-        { en: "rule", ans: "규칙, 지배하다" }, { en: "law", ans: "법" }, { en: "order", ans: "명령, 질서" }, { en: "court", ans: "법원, 코트" }, { en: "judge", ans: "판사, 판단하다" },
-        { en: "guilty", ans: "유죄의, 죄책감이 드는" }, { en: "innocent", ans: "무죄인, 순결한" }, { en: "crime", ans: "범죄" }, { en: "steal", ans: "훔치다" }, { en: "rob", ans: "강탈하다" },
-        { en: "murder", ans: "살인" }, { en: "prison", ans: "감옥" }, { en: "arrest", ans: "체포하다" }, { en: "punish", ans: "처벌하다" }, { en: "break the law", ans: "법을 어기다" },
-        { en: "politics", ans: "정치" }, { en: "govern", ans: "통치하다" }, { en: "government", ans: "정부" }, { en: "nation", ans: "국가" }, { en: "state", ans: "국가, 주, 상태" },
-        { en: "capital", ans: "수도, 자본" }, { en: "president", ans: "대통령" }, { en: "leader", ans: "지도자" }, { en: "elect", ans: "선출하다" }, { en: "vote", ans: "투표하다" },
-        { en: "policy", ans: "정책" }, { en: "issue", ans: "주제, 쟁점" }, { en: "debate", ans: "토론, 논쟁" }, { en: "agree", ans: "동의하다" }, { en: "disagree", ans: "동의하지 않다" },
-        { en: "support", ans: "지지하다, 지원하다" }, { en: "oppose", ans: "반대하다" }, { en: "opinion", ans: "의견" }, { en: "express", ans: "표현하다" }, { en: "survey", ans: "설문조사" },
-        { en: "result", ans: "결과" }, { en: "majority", ans: "다수" }, { en: "minority", ans: "소수" }, { en: "right", ans: "권리, 옳은" }, { en: "duty", ans: "의무" },
-        { en: "freedom", ans: "자유" }, { en: "independence", ans: "독립" }, { en: "struggle", ans: "투쟁하다, 노력하다" }, { en: "fight for", ans: "~을 위해 싸우다" }, { en: "give up", ans: "포기하다" },
-        { en: "economy", ans: "경제" }, { en: "produce", ans: "생산하다" }, { en: "consume", ans: "소비하다" }, { en: "trade", ans: "무역, 거래" }, { en: "import", ans: "수입하다" },
-        { en: "export", ans: "수출하다" }, { en: "industry", ans: "산업" }, { en: "factory", ans: "공장" }, { en: "agriculture", ans: "농업" }, { en: "farm", ans: "농장" },
-        { en: "crop", ans: "농작물" }, { en: "harvest", ans: "수확하다" }, { en: "wealth", ans: "부, 재산" }, { en: "poverty", ans: "빈곤" }, { en: "earn", ans: "벌다" },
-        { en: "income", ans: "소득" }, { en: "salary", ans: "급여, 월급" }, { en: "wage", ans: "임금" }, { en: "invest", ans: "투자하다" }, { en: "profit", ans: "이익" },
-        { en: "loss", ans: "손실" }, { en: "debt", ans: "빚, 부채" }, { en: "borrow", ans: "빌리다" }, { en: "lend", ans: "빌려주다" }, { en: "bank", ans: "은행" },
-        { en: "account", ans: "계좌, 설명" }, { en: "interest", ans: "이자, 관심" }, { en: "save", ans: "저축하다, 구하다" }, { en: "run a business", ans: "사업을 운영하다" }, { en: "lay off", ans: "해고하다" },
-        { en: "pollution", ans: "오염" }, { en: "protect", ans: "보호하다" }, { en: "separate", ans: "분리하다" }, { en: "environment", ans: "환경" }, { en: "effect", ans: "효과, 영향" },
+        { en: "flood", ans: "홍수" }, { en: "hurricane", ans: "폭풍, 허리케인" }, { en: "thunder", ans: "천둥" }, { en: "lightning", ans: "번개" }, { en: "creature", ans: "창조물" },
+        { en: "valley", ans: "계곡" }, { en: "polar", ans: "북극의" }, { en: "breeze", ans: "산들바람" }, { en: "cliff", ans: "벼랑, 절벽" }, { en: "volcano", ans: "화산" },
+        { en: "natural", ans: "자연의, 자연스러운" }, { en: "forest", ans: "숲" }, { en: "desert", ans: "사막" }, { en: "explore", ans: "탐험하다" }, { en: "stream", ans: "시내, 흐름" },
+        { en: "lake", ans: "호수" }, { en: "waterfall", ans: "폭포" }, { en: "river", ans: "강" }, { en: "ocean", ans: "바다" }, { en: "coast", ans: "해안" },
+        { en: "tide", ans: "조수" }, { en: "landslide", ans: "산사태" }, { en: "earthquake", ans: "지진" }, { en: "element", ans: "요소, 원소" }, { en: "appear", ans: "나타나다" },
+        { en: "source", ans: "원천" }, { en: "disaster", ans: "재난" }, { en: "food chain", ans: "먹이사슬" }, { en: "find out", ans: "~을 찾아내다" }, { en: "right away", ans: "곧바로" },
+        { en: "clear", ans: "청명한, 명백한" }, { en: "sunny", ans: "화창한" }, { en: "cloudy", ans: "구름 낀" }, { en: "rainy", ans: "비가 오는" }, { en: "windy", ans: "바람이 부는" },
+        { en: "snowy", ans: "눈이 내리는" }, { en: "mild", ans: "온화한" }, { en: "foggy", ans: "안개 낀" }, { en: "freezing", ans: "몹시 추운" }, { en: "icy", ans: "얼음의, 싸늘한" },
+        { en: "dry", ans: "건조한" }, { en: "moist", ans: "축축한" }, { en: "storm", ans: "폭풍우" }, { en: "rainfall", ans: "강우(량)" }, { en: "hail", ans: "우박, 싸락눈" },
+        { en: "snowstorm", ans: "눈보라" }, { en: "blizzard", ans: "강한 눈보라" }, { en: "drizzle", ans: "이슬비" }, { en: "melt", ans: "녹(이)다" }, { en: "gale", ans: "강풍" },
+        { en: "forecast", ans: "일기예보" }, { en: "condition", ans: "상태" }, { en: "drought", ans: "가뭄" }, { en: "climate", ans: "기후" }, { en: "degree", ans: "도" },
+        { en: "temperature", ans: "온도" }, { en: "humid", ans: "습한" }, { en: "sticky", ans: "끈적끈적한, 무더운" }, { en: "up to", ans: "~까지" }, { en: "on the way (to)", ans: "~로 가는 길에" },
+        { en: "farm", ans: "농장" }, { en: "field", ans: "밭" }, { en: "cowboy", ans: "목동" }, { en: "horse", ans: "말" }, { en: "bull", ans: "황소" },
+        { en: "chicken", ans: "닭" }, { en: "goat", ans: "염소" }, { en: "pig", ans: "돼지" }, { en: "buffalo", ans: "물소, 들소" }, { en: "crop", ans: "농작물" },
+        { en: "meadow", ans: "목초지" }, { en: "barn", ans: "헛간" }, { en: "hay", ans: "건초" }, { en: "harvest", ans: "수확하다" }, { en: "calf", ans: "송아지" },
+        { en: "cattle", ans: "소" }, { en: "lay", ans: "알을 낳다, ~에 두다" }, { en: "cotton", ans: "면" }, { en: "shepherd", ans: "양치기" }, { en: "farmhouse", ans: "농가" },
+        { en: "cultivate", ans: "경작하다" }, { en: "orchard", ans: "과수원" }, { en: "shed", ans: "헛간, 창고" }, { en: "ranch", ans: "농장, 목축장" }, { en: "pasture", ans: "목장, 방목하다" },
+        { en: "scarecrow", ans: "허수아비" }, { en: "livestock", ans: "가축류" }, { en: "vineyard", ans: "포도밭" }, { en: "take care of", ans: "~을 돌보다" }, { en: "run away", ans: "도망치다" },
+        { en: "bloom", ans: "꽃, 꽃이 피다" }, { en: "fruit", ans: "열매, 과일, 성과" }, { en: "grass", ans: "풀, 잔디" }, { en: "weed", ans: "잡초(를 뽑다)" }, { en: "seed", ans: "씨앗" },
+        { en: "sprout", ans: "새싹, 싹이 나다" }, { en: "bud", ans: "(식물의)눈, 봉오리" }, { en: "petal", ans: "꽃잎" }, { en: "root", ans: "뿌리" }, { en: "stem", ans: "줄기, 유래하다" },
+        { en: "thorn", ans: "가시" }, { en: "branch", ans: "나뭇가지, 지점" }, { en: "bough", ans: "큰 가지" }, { en: "maple", ans: "단풍나무" }, { en: "bamboo", ans: "대나무" },
+        { en: "needle", ans: "바늘, 뾰족한 잎" }, { en: "pine tree", ans: "소나무" }, { en: "cherry tree", ans: "벚나무" }, { en: "cactus", ans: "선인장" }, { en: "trunk", ans: "나무의 몸통 부분, 코끼리의 코" },
+        { en: "bark", ans: "나무껍질, 짖다" }, { en: "fertilizer", ans: "비료" }, { en: "bush", ans: "관목" }, { en: "palm", ans: "야자수, 손바닥" }, { en: "bulb", ans: "구근, 전구" },
+        { en: "poisonous", ans: "독이 있는" }, { en: "herb", ans: "약초, 허브" }, { en: "cut off", ans: "잘라내다, 차단하다" }, { en: "little by little", ans: "조금씩" }, { en: "day by day", ans: "나날이" },
+        { en: "lion", ans: "사자" }, { en: "rat", ans: "쥐" }, { en: "bat", ans: "박쥐" }, { en: "snake", ans: "뱀" }, { en: "fox", ans: "여우" },
+        { en: "tiger", ans: "호랑이" }, { en: "whale", ans: "고래" }, { en: "bear", ans: "곰" }, { en: "deer", ans: "사슴" }, { en: "turtle", ans: "거북" },
+        { en: "kangaroo", ans: "캥거루" }, { en: "giraffe", ans: "기린" }, { en: "zebra", ans: "얼룩말" }, { en: "camel", ans: "낙타, 황갈색" }, { en: "dolphin", ans: "돌고래" },
+        { en: "shark", ans: "상어" }, { en: "leopard", ans: "표범" }, { en: "frog", ans: "개구리" }, { en: "dinosaur", ans: "공룡" }, { en: "bird cage", ans: "새장" },
+        { en: "fish tank", ans: "어항" }, { en: "octopus", ans: "문어, 낙지" }, { en: "jelly fish", ans: "해파리" }, { en: "sea horse", ans: "해마" }, { en: "hippo", ans: "하마" },
+        { en: "rhino", ans: "코뿔소" }, { en: "crocodile", ans: "악어" }, { en: "lizard", ans: "도마뱀" }, { en: "make friends", ans: "친구를 사귀다" }, { en: "on one’s own", ans: "혼자(힘으로)" },
+        { en: "insect", ans: "곤충" }, { en: "bee", ans: "벌" }, { en: "wing", ans: "날개" }, { en: "hen", ans: "암탉" }, { en: "spider", ans: "거미" },
+        { en: "butterfly", ans: "나비" }, { en: "beetle", ans: "딱정벌레" }, { en: "ladybug", ans: "무당벌레" }, { en: "flea", ans: "벼룩" }, { en: "mosquito", ans: "모기" },
+        { en: "swan", ans: "백조" }, { en: "penguin", ans: "펭귄" }, { en: "eagle", ans: "독수리" }, { en: "beak", ans: "부리" }, { en: "crow", ans: "까마귀" },
+        { en: "pigeon", ans: "비둘기" }, { en: "parrot", ans: "앵무새" }, { en: "goose", ans: "거위" }, { en: "cuckoo", ans: "뻐꾸기" }, { en: "owl", ans: "올빼미" },
+        { en: "peacock", ans: "공작새" }, { en: "ostrich", ans: "타조" }, { en: "swallow", ans: "제비, 삼키다" }, { en: "moth", ans: "나방, 좀벌레" }, { en: "cricket", ans: "귀뚜라미" },
+        { en: "caterpillar", ans: "애벌레, 유충" }, { en: "humming bird", ans: "벌새" }, { en: "such as", ans: "~와 같은" }, { en: "all the time", ans: "내내, 줄곧" }, { en: "thanks to", ans: "~덕분에" },
+        { en: "pollution", ans: "오염" }, { en: "protect", ans: "보호하다" }, { en: "separate", ans: "분리하다" }, { en: "environment", ans: "환경" }, { en: "effect", ans: "영향, 효과" },
         { en: "resource", ans: "자원" }, { en: "destroy", ans: "파괴하다" }, { en: "global warming", ans: "지구 온난화" }, { en: "damage", ans: "손상, 피해" }, { en: "garbage", ans: "쓰레기" },
-        { en: "share", ans: "공유하다" }, { en: "cause", ans: "원인, 야기하다" }, { en: "ruin", ans: "파멸, 망치다" }, { en: "raw", ans: "날것의, 가공하지 않은" }, { en: "electricity", ans: "전기" },
-        { en: "pure", ans: "순수한" }, { en: "smog", ans: "스모그" }, { en: "fuel", ans: "연료" }, { en: "fossil", ans: "화석" }, { en: "acid", ans: "산, 산성의" },
-        { en: "toxic", ans: "유독한" }, { en: "exhaust", ans: "배기가스, 지치게 하다" }, { en: "shortage", ans: "부족" }, { en: "reduce", ans: "줄이다" }, { en: "endangered", ans: "멸종 위기에 처한" },
-        { en: "leak", ans: "새다, 누출" }, { en: "overuse", ans: "남용하다" }, { en: "greenhouse", ans: "온실" }, { en: "be worried about", ans: "~에 대해 걱정하다" }, { en: "back and forth", ans: "앞뒤로" },
-        { en: "electric", ans: "전기의" }, { en: "invent", ans: "발명하다" }, { en: "machine", ans: "기계" }, { en: "data", ans: "데이터, 자료" }, { en: "important", ans: "중요한" },
-        { en: "cell", ans: "세포, 전지" }, { en: "prove", ans: "증명하다" }, { en: "inform", ans: "알리다" }, { en: "experiment", ans: "실험" }, { en: "method", ans: "방법" },
-        { en: "chemical", ans: "화학의, 화학물질" }, { en: "measure", ans: "측정하다, 대책" }, { en: "technology", ans: "기술" }, { en: "inspect", ans: "검사하다" }, { en: "imagine", ans: "상상하다" },
-        { en: "visible", ans: "눈에 보이는" }, { en: "vacuum", ans: "진공" }, { en: "react", ans: "반응하다" }, { en: "mobile", ans: "이동하는, 모바일의" }, { en: "charge", ans: "충전하다" },
-        { en: "multiply", ans: "곱하다, 번식하다" }, { en: "gravity", ans: "중력" }, { en: "browse", ans: "둘러보다, 탐색하다" }, { en: "device", ans: "장치" }, { en: "delete", ans: "삭제하다" },
-        { en: "wireless", ans: "무선의" }, { en: "transmit", ans: "전송하다" }, { en: "formula", ans: "공식" }, { en: "lead to", ans: "결과적으로 ~에 이르다" }, { en: "come up with", ans: "생각해내다" },
+        { en: "share", ans: "공유하다" }, { en: "cause", ans: "야기하다" }, { en: "ruin", ans: "파괴, 유적" }, { en: "raw", ans: "날것의" }, { en: "electricity", ans: "전기" },
+        { en: "pure", ans: "순수한" }, { en: "smog", ans: "스모그, 연무" }, { en: "fuel", ans: "연료" }, { en: "fossil", ans: "화석" }, { en: "acid", ans: "산, 산성의" },
+        { en: "toxic", ans: "유독한" }, { en: "exhaust", ans: "배기가스, 다써버리다" }, { en: "shortage", ans: "부족" }, { en: "reduce", ans: "줄이다" }, { en: "endangered", ans: "멸종 위기의" },
+        { en: "leak", ans: "누출, 새다" }, { en: "overuse", ans: "남용(하다)" }, { en: "greenhouse", ans: "온실" }, { en: "be worried about", ans: "~에 대해 걱정하다" }, { en: "back and forth", ans: "앞뒤로, 왔다갔다" },
+        { en: "electric", ans: "전기의" }, { en: "invent", ans: "발명하다" }, { en: "machine", ans: "기계" }, { en: "data", ans: "자료" }, { en: "important", ans: "중요한" },
+        { en: "cell", ans: "세포" }, { en: "prove", ans: "증명하다" }, { en: "inform", ans: "알리다" }, { en: "experiment", ans: "실험(하다)" }, { en: "method", ans: "방법" },
+        { en: "chemical", ans: "화학의, 화학 약품" }, { en: "measure", ans: "측정하다" }, { en: "technology", ans: "기술" }, { en: "inspect", ans: "조사하다" }, { en: "imagine", ans: "상상하다" },
+        { en: "visible", ans: "눈에 보이는" }, { en: "vacuum", ans: "진공, 청소하다" }, { en: "react", ans: "반응하다" }, { en: "mobile", ans: "이동성의, 휴대전화" }, { en: "charge", ans: "충전하다" },
+        { en: "multiply", ans: "곱하다, 증가시키다" }, { en: "gravity", ans: "중력" }, { en: "browse", ans: "검색하다" }, { en: "device", ans: "장치" }, { en: "delete", ans: "삭제하다" },
+        { en: "wireless", ans: "무선의" }, { en: "transmit", ans: "보내다, 전염시키다" }, { en: "formula", ans: "공식" }, { en: "lead to", ans: "~로 이어지다" }, { en: "come up with", ans: "~을 생각해 내다" },
         { en: "earth", ans: "지구" }, { en: "planet", ans: "행성" }, { en: "universe", ans: "우주" }, { en: "solar", ans: "태양의" }, { en: "lunar", ans: "달의" },
         { en: "crew", ans: "승무원" }, { en: "rocket", ans: "로켓" }, { en: "outer", ans: "외부의" }, { en: "surface", ans: "표면" }, { en: "Mercury", ans: "수성" },
         { en: "Venus", ans: "금성" }, { en: "Mars", ans: "화성" }, { en: "Jupiter", ans: "목성" }, { en: "Saturn", ans: "토성" }, { en: "ring", ans: "고리, 반지" },
         { en: "comet", ans: "혜성" }, { en: "telescope", ans: "망원경" }, { en: "Milky Way", ans: "은하수" }, { en: "space shuttle", ans: "우주 왕복선" }, { en: "space station", ans: "우주 정거장" },
-        { en: "eclipse", ans: "일식, 월식" }, { en: "satellite", ans: "위성" }, { en: "orbit", ans: "궤도" }, { en: "galaxy", ans: "은하" }, { en: "astronomy", ans: "천문학" },
-        { en: "astronomer", ans: "천문학자" }, { en: "Big Bang", ans: "빅뱅" }, { en: "light year", ans: "광년" }, { en: "far from", ans: "~와 거리가 먼" }, { en: "by chance", ans: "우연히" },
-        { en: "power", ans: "힘, 전력" }, { en: "produce", ans: "생산하다" }, { en: "wind", ans: "바람" }, { en: "coal", ans: "석탄" }, { en: "mine", ans: "광산, 내 것" },
-        { en: "factory", ans: "공장" }, { en: "dam", ans: "댐" }, { en: "heat", ans: "열" }, { en: "battery", ans: "배터리" }, { en: "consume", ans: "소비하다" },
-        { en: "generate", ans: "발생시키다" }, { en: "nuclear", ans: "핵의, 원자력의" }, { en: "windmill", ans: "풍차" }, { en: "tidal", ans: "조수의" }, { en: "careless", ans: "부주의한" },
-        { en: "transform", ans: "변형시키다" }, { en: "natural gas", ans: "천연가스" }, { en: "abundant", ans: "풍부한" }, { en: "utility pole", ans: "전봇대" }, { en: "solar collector", ans: "태양열 집열기" },
-        { en: "transmission tower", ans: "송전탑" }, { en: "radioactive", ans: "방사성의" }, { en: "power line", ans: "전력선" }, { en: "conserve", ans: "보존하다" }, { en: "efficiency", ans: "효율성" },
-        { en: "crisis", ans: "위기" }, { en: "authorized", ans: "공인된, 권한을 부여받은" }, { en: "be made up of", ans: "~로 구성되다" }, { en: "turn into", ans: "~로 변하다" }, { en: "and so on", ans: "기타 등등" },
-        { en: "exam", ans: "시험" }, { en: "college", ans: "대학" }, { en: "university", ans: "대학교" }, { en: "elementary", ans: "초등의, 기초적인" }, { en: "tutor", ans: "가정교사" },
-        { en: "discuss", ans: "토론하다" }, { en: "explain", ans: "설명하다" }, { en: "memorize", ans: "암기하다" }, { en: "entrance", ans: "입구, 입학" }, { en: "educate", ans: "교육하다" },
-        { en: "kindergarten", ans: "유치원" }, { en: "graduate", ans: "졸업하다" }, { en: "knowledge", ans: "지식" }, { en: "counsel", ans: "상담하다" }, { en: "admit", ans: "인정하다, 입학을 허가하다" },
-        { en: "evaluate", ans: "평가하다" }, { en: "submit", ans: "제출하다" }, { en: "lecture", ans: "강의" }, { en: "instruct", ans: "지시하다, 가르치다" }, { en: "absent", ans: "결석한" },
-        { en: "attend", ans: "참석하다, 출석하다" }, { en: "semester", ans: "학기" }, { en: "alternative", ans: "대안의" }, { en: "academic", ans: "학업의" }, { en: "pupil", ans: "학생, 눈동자" },
-        { en: "intelligence", ans: "지능" }, { en: "scholarship", ans: "장학금" }, { en: "encourage", ans: "격려하다" }, { en: "pay attention to", ans: "~에 주의를 기울이다" }, { en: "play a role (in)", ans: "~에서 역할을 하다" },
-        { en: "classroom", ans: "교실" }, { en: "chalk", ans: "분필" }, { en: "textbook", ans: "교과서" }, { en: "partner", ans: "파트너, 짝" }, { en: "homework", ans: "숙제" },
-        { en: "math", ans: "수학" }, { en: "conversation", ans: "대화" }, { en: "classmate", ans: "반 친구" }, { en: "senior", ans: "연장자, 선배" }, { en: "locker", ans: "사물함" },
-        { en: "chalk board", ans: "칠판" }, { en: "marker", ans: "마커펜" }, { en: "club", ans: "동아리" }, { en: "hall", ans: "복도, 홀" }, { en: "subject", ans: "과목, 주제" },
-        { en: "project", ans: "프로젝트" }, { en: "library", ans: "도서관" }, { en: "Ρ.Ε.", ans: "체육" }, { en: "hallway", ans: "복도" }, { en: "principal", ans: "교장, 주요한" },
+        { en: "eclipse", ans: "식" }, { en: "satellite", ans: "위성" }, { en: "orbit", ans: "궤도(를 그리며 돌다)" }, { en: "galaxy", ans: "은하" }, { en: "astronomy", ans: "천문학" },
+        { en: "astronomer", ans: "천문학자" }, { en: "Big Bang", ans: "빅뱅" }, { en: "light year", ans: "광년" }, { en: "far from", ans: "~에서 멀리, ~전혀~이 아닌" }, { en: "by chance", ans: "우연히" },
+        { en: "power", ans: "힘, 에너지" }, { en: "produce", ans: "생산하다" }, { en: "wind", ans: "바람" }, { en: "coal", ans: "석탄" }, { en: "mine", ans: "광산, 채굴하다" },
+        { en: "factory", ans: "공장" }, { en: "dam", ans: "댐" }, { en: "heat", ans: "열, 가열하다" }, { en: "battery", ans: "배터리" }, { en: "consume", ans: "소모하다" },
+        { en: "generate", ans: "생성하다" }, { en: "nuclear", ans: "원자핵의" }, { en: "windmill", ans: "풍차" }, { en: "tidal", ans: "조수의" }, { en: "careless", ans: "부주의한" },
+        { en: "transform", ans: "바꾸다" }, { en: "natural gas", ans: "천연가스" }, { en: "abundant", ans: "풍부한" }, { en: "utility pole", ans: "전신주" }, { en: "solar collector", ans: "태양열 집열기" },
+        { en: "transmission tower", ans: "송전탑" }, { en: "radioactive", ans: "방사능을 가진" }, { en: "power line", ans: "송전선" }, { en: "conserve", ans: "보전하다, 절약하다" }, { en: "efficiency", ans: "효율" },
+        { en: "crisis", ans: "위기" }, { en: "authorized", ans: "권한이 부여된" }, { en: "be made up of", ans: "~로 구성되다" }, { en: "turn into", ans: "~로 변하다" }, { en: "and so on", ans: "(기타) 등등" },
+        { en: "exam", ans: "시험" }, { en: "college", ans: "단과대학" }, { en: "university", ans: "종합대학" }, { en: "elementary", ans: "기초의" }, { en: "tutor", ans: "가정교사" },
+        { en: "discuss", ans: "토론하다" }, { en: "explain", ans: "설명하다" }, { en: "memorize", ans: "암기하다" }, { en: "entrance", ans: "입장, 입학" }, { en: "educate", ans: "교육하다" },
+        { en: "kindergarten", ans: "유치원" }, { en: "graduate", ans: "졸업하다" }, { en: "knowledge", ans: "지식" }, { en: "counsel", ans: "상담(하다)" }, { en: "admit", ans: "인정하다" },
+        { en: "evaluate", ans: "평가하다" }, { en: "submit", ans: "제출하다" }, { en: "lecture", ans: "강의" }, { en: "instruct", ans: "가르치다" }, { en: "absent", ans: "결석한" },
+        { en: "attend", ans: "참석하다" }, { en: "semester", ans: "학기" }, { en: "alternative", ans: "대안(의)" }, { en: "academic", ans: "학술적인" }, { en: "pupil", ans: "학생" },
+        { en: "intelligence", ans: "지능" }, { en: "scholarship", ans: "장학금" }, { en: "encourage", ans: "격려하다" }, { en: "pay attention to", ans: "~에 주목하다" }, { en: "play a role (in)", ans: "(~에서) 역할을 하다" },
+        { en: "classroom", ans: "교실" }, { en: "chalk", ans: "분필" }, { en: "textbook", ans: "교과서" }, { en: "partner", ans: "협력자" }, { en: "homework", ans: "숙제" },
+        { en: "math", ans: "수학" }, { en: "conversation", ans: "대화" }, { en: "classmate", ans: "학급 친구" }, { en: "senior", ans: "선배, 최고 학년의" }, { en: "locker", ans: "사물함" },
+        { en: "chalk board", ans: "칠판" }, { en: "marker", ans: "마커펜" }, { en: "club", ans: "동아리" }, { en: "hall", ans: "강당" }, { en: "subject", ans: "과목, 주제" },
+        { en: "project", ans: "기획, 프로젝트" }, { en: "library", ans: "도서관" }, { en: "P.E.", ans: "체육" }, { en: "hallway", ans: "복도" }, { en: "principal", ans: "교장" },
         { en: "schoolmate", ans: "학교 친구" }, { en: "homeroom teacher", ans: "담임 선생님" }, { en: "auditorium", ans: "강당" }, { en: "cafeteria", ans: "구내식당" }, { en: "assignment", ans: "과제" },
-        { en: "laboratory", ans: "실험실" }, { en: "bulletin board", ans: "게시판" }, { en: "ask a favor", ans: "부탁을 하다" }, { en: "get along with", ans: "~와 잘 지내다" }, { en: "take part in", ans: "~에 참여하다" },
-        { en: "value", ans: "가치" }, { en: "local", ans: "지역의" }, { en: "crowd", ans: "군중" }, { en: "debt", ans: "부채, 빚" }, { en: "salary", ans: "급여" },
-        { en: "invest", ans: "투자하다" }, { en: "duty", ans: "의무" }, { en: "status", ans: "지위, 상태" }, { en: "culture", ans: "문화" }, { en: "citizen", ans: "시민" },
-        { en: "public", ans: "공공의" }, { en: "supply", ans: "공급하다" }, { en: "demand", ans: "수요, 요구하다" }, { en: "import", ans: "수입하다" }, { en: "export", ans: "수출하다" },
-        { en: "account", ans: "계좌, 설명" }, { en: "employ", ans: "고용하다" }, { en: "individual", ans: "개인" }, { en: "relationship", ans: "관계" }, { en: "tradition", ans: "전통" },
-        { en: "consumer", ans: "소비자" }, { en: "responsibility", ans: "책임" }, { en: "influence", ans: "영향, 영향을 미치다" }, { en: "obstacle", ans: "장애물" }, { en: "property", ans: "재산, 부동산" },
-        { en: "moral", ans: "도덕적인" }, { en: "donate", ans: "기부하다" }, { en: "predict", ans: "예측하다" }, { en: "show off", ans: "과시하다" }, { en: "look for", ans: "찾다" },
-        { en: "vote", ans: "투표하다" }, { en: "party", ans: "파티, 정당" }, { en: "gap", ans: "격차, 틈" }, { en: "justice", ans: "정의" }, { en: "crime", ans: "범죄" },
-        { en: "murder", ans: "살인" }, { en: "victim", ans: "희생자" }, { en: "argue", ans: "주장하다, 말다툼하다" }, { en: "punish", ans: "처벌하다" }, { en: "policy", ans: "정책" },
-        { en: "illegal", ans: "불법의" }, { en: "guilty", ans: "유죄의" }, { en: "innocent", ans: "무죄의" }, { en: "majority", ans: "다수" }, { en: "minority", ans: "소수" },
-        { en: "suspect", ans: "용의자, 의심하다" }, { en: "witness", ans: "목격자" }, { en: "arrest", ans: "체포하다" }, { en: "candidate", ans: "후보자" }, { en: "government", ans: "정부" },
-        { en: "elect", ans: "선출하다" }, { en: "trial", ans: "재판, 시험" }, { en: "sentence", ans: "문장, 선고하다" }, { en: "protest", ans: "항의하다, 시위" }, { en: "compensate", ans: "보상하다" },
+        { en: "laboratory", ans: "연습실" }, { en: "bulletin board", ans: "게시판" }, { en: "ask ~a favor", ans: "~에게 부탁을 하다" }, { en: "get along with", ans: "~와 어울리다" }, { en: "take part in", ans: "~에 참여하다" },
+        { en: "value", ans: "가치, 소중히 여기다" }, { en: "local", ans: "지역의" }, { en: "crowd", ans: "군중" }, { en: "debt", ans: "빚" }, { en: "salary", ans: "급여" },
+        { en: "invest", ans: "투자하다" }, { en: "duty", ans: "의무, 세금" }, { en: "status", ans: "지위, 상태" }, { en: "culture", ans: "문화" }, { en: "citizen", ans: "시민" },
+        { en: "public", ans: "대중의, 공공의" }, { en: "supply", ans: "공급(하다)" }, { en: "demand", ans: "수요, 요구하다" }, { en: "import", ans: "수입(하다)" }, { en: "export", ans: "수출(하다)" },
+        { en: "account", ans: "계좌" }, { en: "employ", ans: "고용하다" }, { en: "individual", ans: "개인" }, { en: "relationship", ans: "관계" }, { en: "tradition", ans: "전통" },
+        { en: "consumer", ans: "소비자" }, { en: "responsibility", ans: "책임" }, { en: "influence", ans: "영향(을 미치다)" }, { en: "obstacle", ans: "장애, 장애물" }, { en: "property", ans: "재산, 소유물" },
+        { en: "moral", ans: "도덕적인, 윤리" }, { en: "donate", ans: "기부하다" }, { en: "predict", ans: "예측하다" }, { en: "show off", ans: "자랑하다" }, { en: "look for", ans: "~을 찾다" },
+        { en: "vote", ans: "투표(하다)" }, { en: "party", ans: "정당" }, { en: "gap", ans: "차이" }, { en: "justice", ans: "정의" }, { en: "crime", ans: "범죄" },
+        { en: "murder", ans: "살인" }, { en: "victim", ans: "희생자" }, { en: "argue", ans: "주장하다" }, { en: "punish", ans: "처벌하다" }, { en: "policy", ans: "정책" },
+        { en: "illegal", ans: "불법적인" }, { en: "guilty", ans: "유죄의" }, { en: "innocent", ans: "무죄의" }, { en: "majority", ans: "대다수, 다수의" }, { en: "minority", ans: "소수의" },
+        { en: "suspect", ans: "용의자" }, { en: "witness", ans: "증인, 목격하다" }, { en: "arrest", ans: "체포하다" }, { en: "candidate", ans: "후보자" }, { en: "government", ans: "정부" },
+        { en: "elect", ans: "선출하다" }, { en: "trial", ans: "재판" }, { en: "sentence", ans: "형벌, 선고하다" }, { en: "protest", ans: "항의(하다)" }, { en: "compensate", ans: "보상하다" },
         { en: "diplomat", ans: "외교관" }, { en: "represent", ans: "대표하다" }, { en: "democracy", ans: "민주주의" }, { en: "be supposed to", ans: "~하기로 되어 있다" }, { en: "look into", ans: "~을 조사하다" },
-        { en: "peace", ans: "평화" }, { en: "war", ans: "전쟁" }, { en: "century", ans: "세기 (100년)" }, { en: "age", ans: "나이, 시대" }, { en: "battle", ans: "전투" },
-        { en: "pray", ans: "기도하다" }, { en: "soul", ans: "영혼" }, { en: "belief", ans: "믿음, 신앙" }, { en: "invade", ans: "침략하다" }, { en: "attack", ans: "공격하다" },
-        { en: "weapon", ans: "무기" }, { en: "empire", ans: "제국" }, { en: "rule", ans: "통치하다, 규칙" }, { en: "religious", ans: "종교적인" }, { en: "charity", ans: "자선 단체" },
-        { en: "faithful", ans: "충실한, 신앙심이 깊은" }, { en: "independence", ans: "독립" }, { en: "revolution", ans: "혁명" }, { en: "ancient", ans: "고대의" }, { en: "Buddhism", ans: "불교" },
+        { en: "peace", ans: "평화" }, { en: "war", ans: "전쟁" }, { en: "century", ans: "세기, 100주년" }, { en: "age", ans: "나이, 시대" }, { en: "battle", ans: "싸움" },
+        { en: "pray", ans: "기도하다" }, { en: "soul", ans: "영혼" }, { en: "belief", ans: "믿음" }, { en: "invade", ans: "침입하다" }, { en: "attack", ans: "공격(하다)" },
+        { en: "weapon", ans: "무기" }, { en: "empire", ans: "제국" }, { en: "rule", ans: "지배(하다), 규칙" }, { en: "religious", ans: "종교의" }, { en: "charity", ans: "자선" },
+        { en: "faithful", ans: "성실한" }, { en: "independence", ans: "독립" }, { en: "revolution", ans: "혁명" }, { en: "ancient", ans: "고대의" }, { en: "Buddhism", ans: "불교" },
         { en: "Christianity", ans: "기독교" }, { en: "Hinduism", ans: "힌두교" }, { en: "Islam", ans: "이슬람교" }, { en: "Judaism", ans: "유대교" }, { en: "colony", ans: "식민지" },
-        { en: "civilization", ans: "문명" }, { en: "spiritual", ans: "영적인" }, { en: "ceremony", ans: "의식, 식" }, { en: "date back", ans: "거슬러 올라가다" }, { en: "be based on", ans: "~에 근거하다" },
-        { en: "different", ans: "다른" }, { en: "global", ans: "세계적인" }, { en: "race", ans: "인종, 경주" }, { en: "national", ans: "국가의" }, { en: "fund", ans: "자금, 기금" },
-        { en: "foreign", ans: "외국의" }, { en: "international", ans: "국제적인" }, { en: "community", ans: "지역사회" }, { en: "population", ans: "인구" }, { en: "increase", ans: "증가하다" },
-        { en: "decrease", ans: "감소하다" }, { en: "urban", ans: "도시의" }, { en: "rural", ans: "시골의" }, { en: "region", ans: "지역" }, { en: "border", ans: "국경, 경계" },
-        { en: "aid", ans: "원조, 돕다" }, { en: "suffer", ans: "고통받다" }, { en: "native", ans: "원주민의, 타고난" }, { en: "orphan", ans: "고아" }, { en: "support", ans: "지원하다" },
-        { en: "rescue", ans: "구조하다" }, { en: "immigrate", ans: "이민 오다" }, { en: "hunger", ans: "배고픔, 기아" }, { en: "ethnic", ans: "민족의" }, { en: "organization", ans: "조직, 단체" },
-        { en: "statistic", ans: "통계" }, { en: "agreement", ans: "동의, 협정" }, { en: "mutual", ans: "상호 간의" }, { en: "break out", ans: "발발하다, 터지다" }, { en: "consist of", ans: "~로 구성되다" }
+        { en: "civilization", ans: "문명" }, { en: "spiritual", ans: "정신적인" }, { en: "ceremony", ans: "의식" }, { en: "date back", ans: "~까지 거슬러 올라가다" }, { en: "be based on", ans: "~에 근거하다" },
+        { en: "different", ans: "다른" }, { en: "global", ans: "세계적인" }, { en: "race", ans: "인종, 경주" }, { en: "national", ans: "국가의" }, { en: "fund", ans: "기금" },
+        { en: "foreign", ans: "외국의" }, { en: "international", ans: "국제적인" }, { en: "community", ans: "지역 사회, 공동체" }, { en: "population", ans: "인구" }, { en: "increase", ans: "증가(하다)" },
+        { en: "decrese", ans: "감소(하다)" }, { en: "urban", ans: "도시의" }, { en: "rural", ans: "시골의" }, { en: "region", ans: "지역, 지방" }, { en: "border", ans: "국경" },
+        { en: "aid", ans: "지원, 구조" }, { en: "suffer", ans: "겪다, 당하다" }, { en: "native", ans: "토착의, 타고난" }, { en: "orphan", ans: "고아" }, { en: "support", ans: "지지(하다)" },
+        { en: "rescue", ans: "구하다" }, { en: "immigrate", ans: "이민을 오다" }, { en: "hunger", ans: "배고픔" }, { en: "ethnic", ans: "인종의" }, { en: "organization", ans: "기구" },
+        { en: "statistic", ans: "통계치" }, { en: "agreement", ans: "계약, 합의" }, { en: "mutual", ans: "서로의" }, { en: "break out", ans: "발생하다" }, { en: "consist of", ans: "구성되다" }
     ];
 
     // 번호 부여
